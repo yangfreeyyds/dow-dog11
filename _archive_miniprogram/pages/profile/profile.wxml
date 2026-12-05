@@ -1,0 +1,29 @@
+<view class="wrap">
+  <view class="card">
+    <view class="title">学员 / 门店（填一次，自动带入每条成绩）</view>
+    <view class="formrow"><text class="label">门店编号</text><input class="finput" value="{{form.storeId}}" data-field="storeId" bindinput="onField" placeholder="如 YD01" /></view>
+    <view class="formrow"><text class="label">门店名称</text><input class="finput" value="{{form.storeName}}" data-field="storeName" bindinput="onField" placeholder="以门店实际名称为准" /></view>
+    <view class="formrow"><text class="label">学员编号</text><input class="finput" value="{{form.guideId}}" data-field="guideId" bindinput="onField" placeholder="如 G003" /></view>
+    <view class="formrow"><text class="label">学员姓名</text><input class="finput" value="{{form.guideName}}" data-field="guideName" bindinput="onField" placeholder="导购本人姓名" /></view>
+    <view class="btn-red" style="margin-top:20rpx" bindtap="save">保存</view>
+    <view class="sub" style="margin-top:12rpx">不编造门店名；留空则成绩记为「待补充」。</view>
+  </view>
+
+  <view class="card">
+    <view class="row"><text class="title">成绩记录</text><text class="tag-gray">{{sourceText}}</text></view>
+    <view wx:if="{{pendingCount > 0}}" class="notice">有 {{pendingCount}} 条未同步到云端，点下方「重试同步」。</view>
+    <view wx:for="{{records}}" wx:key="recordId" class="rec">
+      <view class="row"><text class="bold">{{item.personaId}} · {{item.sceneId}}</text><text class="{{item.passed ? 'green' : 'red'}}">{{item.totalScore}}分</text></view>
+      <text class="sub">{{item.createdAt}} · {{item.guideName}} · {{item.storeName}} · {{item.syncedText}}</text>
+    </view>
+    <view wx:if="{{records.length === 0}}" class="empty">暂无成绩，去练一轮吧</view>
+  </view>
+
+  <view class="row">
+    <view class="btn-ghost" style="flex:1;margin-right:16rpx" bindtap="refresh">刷新</view>
+    <view class="btn-ghost" style="flex:1" bindtap="retrySync">重试同步</view>
+  </view>
+  <view class="btn-ghost" style="margin-top:16rpx" bindtap="copyCSV">复制成绩 CSV 到剪贴板</view>
+  <view class="card" style="margin-top:24rpx"><text class="sub">{{syncMsg}}</text></view>
+  <view class="footer">原型，非雅迪官方系统 · 手机与电脑管理后台共用同一云端</view>
+</view>

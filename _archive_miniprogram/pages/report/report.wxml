@@ -1,0 +1,67 @@
+<view class="wrap" wx:if="{{report}}">
+  <view class="card">
+    <view class="row"><text class="title">本轮总分</text><text class="tag-gray">{{meta}}</text></view>
+    <view class="big {{passed ? 'green' : 'red'}}">{{totalScore}}<text class="unit"> / 100</text></view>
+    <view class="{{passed ? 'green' : 'red'}}">{{passedText}}</view>
+    <view class="sub" style="margin-top:12rpx" wx:if="{{redLines.length}}">红线一票否决：总分封顶 60，合规表达记 0–5 分。</view>
+  </view>
+
+  <view class="card">
+    <view class="title">五维得分（各 20 分）</view>
+    <view wx:for="{{dimList}}" wx:key="name" class="dimrow">
+      <text class="dimname">{{item.name}}</text>
+      <view class="bar"><view class="fill" style="width:{{item.pct}}%"></view></view>
+      <text class="dimval {{item.low ? 'red' : ''}}">{{item.score}}</text>
+    </view>
+  </view>
+
+  <view class="card" wx:if="{{redLines.length}}">
+    <view class="title red">⚠ 红线（千万别再说）</view>
+    <view wx:for="{{redLines}}" wx:key="*this" class="redline">· {{item}}</view>
+  </view>
+
+  <view class="card">
+    <view class="title">做得好的 2 点</view>
+    <view wx:for="{{strengths}}" wx:key="*this" class="li">· {{item}}</view>
+  </view>
+
+  <view class="card">
+    <view class="title">问题清单（维度 / 原话 / 问题 / 改法）</view>
+    <view wx:for="{{problems}}" wx:key="dim" class="prob">
+      <text class="bold">{{item.dim}}</text>
+      <text class="sub">原话：{{item.quote}}</text>
+      <text class="sub">问题：{{item.issue}}</text>
+      <text class="sub">改法：{{item.fix}}</text>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="title">三句能直接照着说的话</view>
+    <view wx:for="{{improvedScripts}}" wx:key="*this" class="script">{{index + 1}}. {{item}}</view>
+  </view>
+
+  <view class="card">
+    <view class="title">弱项专项：{{weakDim}}</view>
+    <view wx:for="{{weakPoints}}" wx:key="*this" class="li">· {{item}}</view>
+  </view>
+
+  <view class="card">
+    <view class="title">推荐重练 / 下一步</view>
+    <view wx:for="{{recommendTraining}}" wx:key="*this" class="li">· {{item}}</view>
+    <view class="divider"></view>
+    <view wx:for="{{nextSteps}}" wx:key="*this" class="li">→ {{item}}</view>
+  </view>
+
+  <view class="card"><text class="sub">{{syncText}}</text></view>
+
+  <view class="row">
+    <view class="btn-ghost" style="flex:1;margin-right:16rpx" bindtap="goHall">回大厅</view>
+    <view class="btn-red" style="flex:1" bindtap="again">再练一次</view>
+  </view>
+  <view class="footer">原型，非雅迪官方系统 · 评分由本地确定性规则生成</view>
+</view>
+
+<view class="wrap" wx:else>
+  <view class="empty">还没有报告，先去练一轮</view>
+  <view class="btn-red" bindtap="goHall">去陪练大厅</view>
+</view>

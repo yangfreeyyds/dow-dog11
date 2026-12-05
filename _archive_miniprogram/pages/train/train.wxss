@@ -1,0 +1,9 @@
+.chat { height: 58vh; background: #fff; border-radius: 20rpx; padding: 20rpx; box-sizing: border-box; margin-bottom: 20rpx; }
+.bubble { max-width: 84%; margin-bottom: 22rpx; padding: 18rpx 22rpx; border-radius: 18rpx; display: flex; flex-direction: column; }
+.bubble.customer { background: #F2F3F5; align-self: flex-start; }
+.bubble.guide { background: #FFECEC; margin-left: auto; }
+.who { font-size: 20rpx; color: var(--muted); margin-bottom: 8rpx; }
+.txt { font-size: 27rpx; line-height: 1.6; }
+.inputbar { display: flex; align-items: center; background: #fff; border-radius: 14rpx; padding: 10rpx 10rpx 10rpx 20rpx; }
+.input { flex: 1; font-size: 27rpx; height: 68rpx; }
+.send { background: var(--yadea-red); color: #fff; border-radius: 12rpx; padding: 16rpx 30rpx; font-size: 27rpx; margin-left: 12rpx; }

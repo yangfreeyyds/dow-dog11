@@ -1,0 +1,58 @@
+{
+    "name": "雅迪导购AI陪练·导购端",
+    "appid": "",
+    "description": "雅迪导购 AI 陪练 · 导购端（原型，非雅迪官方系统）",
+    "versionName": "0.2.0",
+    "versionCode": "200",
+    "transformPx": false,
+    "app-plus": {
+        "usingComponents": true,
+        "nvueStyleCompiler": "uni-app",
+        "compilerVersion": 3,
+        "splashscreen": {
+            "alwaysShowBeforeRender": true,
+            "waiting": true,
+            "autoclose": true,
+            "delay": 0
+        },
+        "modules": {},
+        "distribute": {
+            "android": {
+                "permissions": [
+                    "<uses-permission android:name=\"android.permission.RECORD_AUDIO\"/>",
+                    "<uses-permission android:name=\"android.permission.INTERNET\"/>",
+                    "<uses-permission android:name=\"android.permission.ACCESS_NETWORK_STATE\"/>",
+                    "<uses-permission android:name=\"android.permission.MODIFY_AUDIO_SETTINGS\"/>"
+                ]
+            },
+            "ios": {},
+            "sdkConfigs": {}
+        }
+    },
+    "quickapp": {},
+    "mp-weixin": {
+        "appid": "",
+        "setting": { "urlCheck": false },
+        "usingComponents": true
+    },
+    "h5": {
+        "title": "雅迪导购 AI 陪练",
+        "router": {
+            "mode": "hash",
+            "base": "/guide/"
+        },
+        "devServer": {
+            "port": 5173,
+            "proxy": {
+                "/api": {
+                    "target": "http://127.0.0.1:8787",
+                    "changeOrigin": true
+                }
+            }
+        }
+    },
+    "uniStatistics": {
+        "enable": false
+    },
+    "vueVersion": "3"
+}

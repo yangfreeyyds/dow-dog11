@@ -1,0 +1,10 @@
+.pgrid { display: flex; flex-wrap: wrap; margin-top: 20rpx; }
+.pcard { width: calc(33.33% - 14rpx); margin: 0 14rpx 14rpx 0; background: #FAFAFA; border: 2rpx solid var(--line); border-radius: 14rpx; padding: 18rpx 14rpx; box-sizing: border-box; display: flex; flex-direction: column; }
+.pcard.on { border-color: var(--yadea-red); background: #FFF5F5; }
+.pname { font-size: 28rpx; font-weight: 700; }
+.pid { font-size: 20rpx; color: var(--muted); margin-top: 6rpx; }
+.pdesc { font-size: 20rpx; color: #999; margin-top: 8rpx; line-height: 1.4; }
+.sgrid { display: flex; flex-wrap: wrap; margin-top: 20rpx; }
+.scard { width: calc(50% - 12rpx); margin: 0 12rpx 12rpx 0; background: #FAFAFA; border: 2rpx solid var(--line); border-radius: 12rpx; padding: 18rpx; box-sizing: border-box; }
+.scard.on { border-color: var(--yadea-red); background: #FFF5F5; }
+.sname { font-size: 26rpx; }

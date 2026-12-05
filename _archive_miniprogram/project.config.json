@@ -1,0 +1,23 @@
+{
+  "description": "雅迪导购 AI 陪练 · 导购端微信小程序（原型，非雅迪官方系统）",
+  "packOptions": {
+    "ignore": [
+      {
+        "type": "folder",
+        "value": ".workbuddy"
+      }
+    ],
+    "include": []
+  },
+  "setting": {
+    "bundle": false,
+    "es6": true,
+    "minified": true,
+    "postcss": true,
+    "urlCheck": true
+  },
+  "compileType": "miniprogram",
+  "appid": "touristappid",
+  "projectname": "yadea-guide-trainer",
+  "miniprogramRoot": "./"
+}

@@ -1,0 +1,29 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/train/train",
+    "pages/profile/profile",
+    "pages/report/report"
+  ],
+  "window": {
+    "navigationBarTitleText": "雅迪导购陪练",
+    "navigationBarBackgroundColor": "#E60012",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#F4F5F7",
+    "backgroundTextStyle": "light"
+  },
+  "tabBar": {
+    "color": "#8A8A8A",
+    "selectedColor": "#E60012",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "black",
+    "list": [
+      { "pagePath": "pages/index/index", "text": "陪练大厅" },
+      { "pagePath": "pages/train/train", "text": "对话训练" },
+      { "pagePath": "pages/profile/profile", "text": "我的" }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

@@ -1,0 +1,10 @@
+{
+  "name": "yadea-guide-trainer-miniprogram",
+  "version": "1.0.0",
+  "private": true,
+  "description": "雅迪导购 AI 陪练 · 导购端微信小程序（原型，非雅迪官方系统）",
+  "dependencies": {
+    "@tencent-ai/workbuddy-cloud-sdk": "dev",
+    "@tencent-ai/workbuddy-analytics": "latest"
+  }
+}

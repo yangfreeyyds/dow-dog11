@@ -1,0 +1,34 @@
+<view class="wrap" wx:if="{{ready}}">
+  <view class="card row">
+    <view>
+      <text class="title">{{personaName}} · {{sceneName}}</text>
+      <view class="sub">难度 {{difficulty}} · 第 {{turn}} 轮 · {{askedCount}}/5 问已覆盖</view>
+    </view>
+    <text class="tag">训练中</text>
+  </view>
+
+  <view class="notice" wx:if="{{!profileReady}}">未填学员/门店，成绩会记为「待补充」。可在「我的」补填。</view>
+
+  <scroll-view scroll-y class="chat" scroll-into-view="{{scrollTo}}" scroll-with-animation="true">
+    <view wx:for="{{messages}}" wx:key="idx" id="m{{item.idx}}" class="bubble {{item.role}}">
+      <text class="who">{{item.who}}</text>
+      <text class="txt">{{item.text}}</text>
+    </view>
+  </scroll-view>
+
+  <view class="inputbar">
+    <input class="input" value="{{input}}" bindinput="onInput" placeholder="用平时卖车的话回顾客…" confirm-type="send" bindconfirm="send" />
+    <view class="send" bindtap="send">发送</view>
+  </view>
+
+  <view class="row" style="margin-top:16rpx">
+    <view class="btn-ghost" style="flex:1;margin-right:16rpx" bindtap="restart">重练</view>
+    <view class="btn-red" style="flex:1" bindtap="finish">结束训练，生成报告</view>
+  </view>
+  <view class="footer">顾客每轮只说 1–2 句；踩红线会连追两轮；发「结束训练」也可收尾。</view>
+</view>
+
+<view class="wrap" wx:else>
+  <view class="empty">请先到「陪练大厅」选人设和场景</view>
+  <view class="btn-red" bindtap="goHall">去陪练大厅</view>
+</view>

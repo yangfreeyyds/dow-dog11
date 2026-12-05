@@ -1,0 +1,38 @@
+{
+  "pages": [
+    {
+      "path": "pages/hall/index",
+      "style": { "navigationBarTitleText": "陪练大厅" }
+    },
+    {
+      "path": "pages/train/index",
+      "style": { "navigationBarTitleText": "对话训练" }
+    },
+    {
+      "path": "pages/report/index",
+      "style": { "navigationBarTitleText": "评分报告" }
+    },
+    {
+      "path": "pages/profile/index",
+      "style": { "navigationBarTitleText": "我的" }
+    }
+  ],
+  "globalStyle": {
+    "navigationBarTextStyle": "white",
+    "navigationBarTitleText": "雅迪导购 AI 陪练",
+    "navigationBarBackgroundColor": "#E60012",
+    "backgroundColor": "#F4F5F7"
+  },
+  "tabBar": {
+    "color": "#8a8a8a",
+    "selectedColor": "#E60012",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "black",
+    "list": [
+      { "pagePath": "pages/hall/index", "text": "陪练大厅" },
+      { "pagePath": "pages/train/index", "text": "对话训练" },
+      { "pagePath": "pages/report/index", "text": "评分报告" },
+      { "pagePath": "pages/profile/index", "text": "我的" }
+    ]
+  }
+}

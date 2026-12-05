@@ -1,0 +1,5 @@
+[
+  { "EXUserPublishContent": "保存导购输入的训练对话，用于生成评分报告" },
+  { "GuideProfile": "保存学员姓名与门店名称，用于标识训练成绩归属" },
+  { "Clipboard": "复制训练成绩为 CSV 便于导出" }
+]

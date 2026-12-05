@@ -1,0 +1,42 @@
+<view class="wrap">
+  <view class="notice">原型，非雅迪官方系统。车型、价格、续航、质保、上牌等资料均为「待补充（以官方/门店为准）」——不编数字、不打包票。</view>
+  <view class="sub" style="margin:-12rpx 0 20rpx">{{kbText}}</view>
+
+  <view class="card">
+    <view class="title">① 选顾客人设</view>
+    <view class="sub">终版 7 个人设 P01–P07（难度自动带入）</view>
+    <view class="pgrid">
+      <view wx:for="{{personas}}" wx:key="id" class="pcard {{item.id === selectedPersona ? 'on' : ''}}" data-id="{{item.id}}" bindtap="pickPersona">
+        <text class="pname">{{item.name}}</text>
+        <text class="pid">{{item.id}} · 难度{{item.difficulty}}</text>
+        <text class="pdesc">{{item.short}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="title">② 选场景</view>
+    <view class="sub">终版 8 个剧本 S1–S8</view>
+    <view class="sgrid">
+      <view wx:for="{{scenes}}" wx:key="id" class="scard {{item.id === selectedScene ? 'on' : ''}}" data-id="{{item.id}}" bindtap="pickScene">
+        <text class="sname">{{item.id}} {{item.name}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="row"><text class="title">③ 难度</text><text class="bold red">{{difficulty}} / 5</text></view>
+    <view class="row" style="margin-top:16rpx">
+      <view class="btn-ghost" style="flex:1;margin-right:16rpx" bindtap="diffDown">难度 −</view>
+      <view class="btn-ghost" style="flex:1" bindtap="diffUp">难度 +</view>
+    </view>
+    <view class="sub" style="margin-top:16rpx">难度 4/5 加入「要走 / 发火 / 质疑」；连续两轮敷衍会升情绪档。</view>
+  </view>
+
+  <view class="card" wx:if="{{selectedName}}">
+    <text class="sub">本轮：<text class="bold">{{selectedName}}</text> · {{selectedSceneName}} · 难度 {{difficulty}}</text>
+  </view>
+
+  <view class="btn-red" bindtap="start">开始训练</view>
+  <view class="footer">雅迪导购 AI 陪练 · 导购端小程序（原型）</view>
+</view>

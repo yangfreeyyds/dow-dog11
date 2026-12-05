@@ -1,0 +1,16 @@
+{
+  "records": [],
+  "knowledge": {
+    "SMOKE_T": [
+      {
+        "id": "X1"
+      }
+    ],
+    "qa": [
+      {
+        "question": "q",
+        "answer": "a"
+      }
+    ]
+  }
+}

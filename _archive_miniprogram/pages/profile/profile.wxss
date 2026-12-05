@@ -1,0 +1,5 @@
+.formrow { display: flex; align-items: center; border-bottom: 1rpx solid var(--line); padding: 16rpx 0; }
+.label { width: 160rpx; font-size: 26rpx; color: var(--muted); }
+.finput { flex: 1; font-size: 27rpx; }
+.rec { border-top: 1rpx solid var(--line); padding: 18rpx 0; display: flex; flex-direction: column; }
+.rec .sub { margin-top: 6rpx; font-size: 22rpx; }
