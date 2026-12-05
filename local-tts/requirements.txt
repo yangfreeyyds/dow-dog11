@@ -1,0 +1,21 @@
+# 本地 TTS 服务依赖
+# 安装：./.venv/Scripts/python.exe -m pip install -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple
+
+# 推理核心（CPU 版即可，Kokoro 82M 参数量很小）
+torch>=2.4
+torchaudio>=2.4
+numpy<2
+scipy
+
+# Kokoro 官方推理包
+kokoro>=0.9.2
+
+# 中文 G2P：把汉字转成音素，Kokoro 中文模型必需
+misaki[zh]>=0.9.2
+ordered-set
+cn2an
+
+# HTTP 服务
+fastapi>=0.110
+uvicorn[standard]>=0.27
+python-multipart

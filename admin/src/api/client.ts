@@ -189,8 +189,14 @@ export const api = {
       method: 'POST', body: JSON.stringify({ audio: audioBase64, mime }),
     }),
 
-  /** 文字 → 语音（edge-tts），返回音频二进制。失败抛错，调用方回退浏览器朗读。 */
-  async tts(text: string, opts: { voice?: string; rate?: string } = {}): Promise<ArrayBuffer> {
+  /**
+   * 文字 → 语音。服务端本地 Kokoro 优先，失败自动降级 edge-tts。
+   * 返回 { buffer, mime, engine }，mime 决定前端用 WAV 还是 MP3 播放。
+   */
+  async tts(
+    text: string,
+    opts: { voice?: string; rate?: string; speed?: number } = {},
+  ): Promise<{ buffer: ArrayBuffer; mime: string; engine: string }> {
     const ctrl = new AbortController();
     const timer = setTimeout(() => ctrl.abort(), 25000);
     try {
@@ -198,14 +204,18 @@ export const api = {
         method: 'POST',
         signal: ctrl.signal,
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ text, voice: opts.voice, rate: opts.rate }),
+        body: JSON.stringify({ text, voice: opts.voice, rate: opts.rate, speed: opts.speed }),
       });
       if (!res.ok) {
         let msg = `语音合成失败（HTTP ${res.status}）`;
         try { msg = String((await res.json()).message || msg); } catch { /* 非 JSON */ }
         throw new Error(msg);
       }
-      return await res.arrayBuffer();
+      return {
+        buffer: await res.arrayBuffer(),
+        mime: res.headers.get('Content-Type') || 'audio/mpeg',
+        engine: res.headers.get('X-TTS-Engine') || 'unknown',
+      };
     } finally {
       clearTimeout(timer);
     }

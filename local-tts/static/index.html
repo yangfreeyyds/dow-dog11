@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>导购陪练 · 本地 TTS 试听台</title>
+<style>
+  :root{
+    --bg:#f7f8fa; --card:#fff; --line:#e6e8eb; --text:#1a1c1e;
+    --sub:#6b7280; --brand:#e60012; --brand-soft:#fdecee;
+    --ok:#0f9d58; --warn:#f59e0b;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:14px; line-height:1.6;
+  }
+  header{
+    background:#fff; border-bottom:1px solid var(--line);
+    padding:16px 24px; display:flex; align-items:center; gap:14px;
+  }
+  header h1{font-size:16px; margin:0; font-weight:600; letter-spacing:.3px}
+  .badge{
+    font-size:11px; padding:2px 8px; border-radius:10px;
+    background:var(--brand-soft); color:var(--brand); font-weight:500;
+  }
+  .badge.ok{background:#e8f5e9; color:var(--ok)}
+  .badge.warn{background:#fff7e6; color:var(--warn)}
+  main{max-width:1180px; margin:0 auto; padding:24px}
+  .grid{display:grid; grid-template-columns:340px 1fr; gap:20px; align-items:start}
+  .card{
+    background:var(--card); border:1px solid var(--line); border-radius:10px;
+    padding:18px; margin-bottom:18px;
+  }
+  .card h2{
+    font-size:13px; margin:0 0 14px; color:var(--sub);
+    font-weight:600; text-transform:uppercase; letter-spacing:.6px;
+  }
+  label{display:block; font-size:12px; color:var(--sub); margin-bottom:6px}
+  textarea, input[type=text], select{
+    width:100%; padding:9px 11px; border:1px solid var(--line); border-radius:7px;
+    font-family:inherit; font-size:13px; background:#fff; color:var(--text);
+  }
+  textarea{resize:vertical; min-height:96px; line-height:1.7}
+  textarea:focus, select:focus, input:focus{
+    outline:none; border-color:var(--brand); box-shadow:0 0 0 3px rgba(230,0,18,.08);
+  }
+  .row{display:flex; gap:10px; margin-top:12px}
+  .row > *{flex:1}
+  button{
+    padding:9px 16px; border-radius:7px; border:1px solid var(--line);
+    background:#fff; color:var(--text); font-size:13px; cursor:pointer;
+    font-family:inherit; transition:all .15s;
+  }
+  button:hover{border-color:#c9ced4; background:#fafbfc}
+  button.primary{
+    background:var(--brand); color:#fff; border-color:var(--brand); font-weight:500;
+  }
+  button.primary:hover{background:#c50010}
+  button:disabled{opacity:.5; cursor:not-allowed}
+  .chips{display:flex; flex-wrap:wrap; gap:6px}
+  .chip{
+    font-size:11px; padding:3px 9px; border-radius:12px;
+    background:#f1f3f5; color:var(--sub); cursor:pointer; border:1px solid transparent;
+    transition:.15s;
+  }
+  .chip:hover{background:#e9ecef; color:var(--text)}
+  .chip.active{background:var(--brand-soft); color:var(--brand); border-color:#f8c9ce; font-weight:500}
+  .voice-list{max-height:420px; overflow:auto; margin-top:8px}
+  .voice{
+    display:flex; align-items:center; gap:10px;
+    padding:8px 10px; border-radius:7px; cursor:pointer; border:1px solid transparent;
+  }
+  .voice:hover{background:#fafbfc}
+  .voice.sel{background:var(--brand-soft); border-color:#f8c9ce}
+  .voice .id{font-size:11px; color:var(--sub); font-family:ui-monospace,monospace}
+  .voice .nm{font-size:13px; flex:1}
+  .voice .play{
+    opacity:0; font-size:11px; padding:2px 8px; border-radius:5px;
+    background:#fff; border:1px solid var(--line); color:var(--sub);
+  }
+  .voice:hover .play{opacity:1}
+  .play:hover{color:var(--brand); border-color:var(--brand)}
+  .tabs{display:flex; gap:2px; border-bottom:1px solid var(--line); margin-bottom:14px}
+  .tab{
+    padding:7px 14px; font-size:13px; cursor:pointer; color:var(--sub);
+    border-bottom:2px solid transparent; margin-bottom:-1px;
+  }
+  .tab.active{color:var(--brand); border-bottom-color:var(--brand); font-weight:500}
+  .metrics{
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(96px,1fr));
+    gap:10px; margin-top:14px;
+  }
+  .metric{background:#fafbfc; border-radius:7px; padding:9px 11px; border:1px solid var(--line)}
+  .metric .k{font-size:10px; color:var(--sub); text-transform:uppercase; letter-spacing:.5px}
+  .metric .v{font-size:16px; font-weight:600; margin-top:2px; font-variant-numeric:tabular-nums}
+  .metric .v small{font-size:11px; font-weight:400; color:var(--sub)}
+  .log{
+    font-family:ui-monospace,monospace; font-size:11px; color:var(--sub);
+    background:#fafbfc; border:1px solid var(--line); border-radius:7px;
+    padding:10px; max-height:140px; overflow:auto; white-space:pre-wrap;
+  }
+  .hint{font-size:12px; color:var(--sub); margin-top:8px; line-height:1.6}
+  .engine-tag{
+    font-size:10px; padding:1px 6px; border-radius:4px; font-weight:500;
+  }
+  .engine-tag.kokoro{background:#e8f0fe; color:#1967d2}
+  .engine-tag.edge{background:#f3e8fd; color:#7c3aed}
+  @media (max-width:900px){ .grid{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+<header>
+  <h1>导购陪练 · 本地 TTS 试听台</h1>
+  <span class="badge" id="ver">v1.0.0</span>
+  <span class="badge ok" id="status">连接中…</span>
+</header>
+
+<main>
+<div class="grid">
+  <!-- 左栏：参数 -->
+  <div>
+    <div class="card">
+      <h2>合成参数</h2>
+      <label>引擎</label>
+      <select id="engine"></select>
+
+      <div style="margin-top:14px">
+        <label>筛选音色</label>
+        <div class="chips" id="genderChips">
+          <span class="chip active" data-g="">全部</span>
+          <span class="chip" data-g="female">女声</span>
+          <span class="chip" data-g="male">男声</span>
+        </div>
+      </div>
+
+      <div style="margin-top:14px">
+        <label>语速 <span id="speedVal" style="color:var(--text);font-weight:500">1.0×</span></label>
+        <input type="range" id="speed" min="0.7" max="1.4" step="0.05" value="1.0" style="width:100%">
+      </div>
+
+      <div class="row">
+        <button id="btnSpeak" class="primary">合成并播放</button>
+        <button id="btnStop">停止</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>音色库 <span id="voiceCount" style="color:var(--brand)"></span></h2>
+      <input type="text" id="search" placeholder="搜索音色编号…" style="margin-bottom:8px">
+      <div class="voice-list" id="voiceList"></div>
+    </div>
+  </div>
+
+  <!-- 右栏：文本 + 结果 -->
+  <div>
+    <div class="card">
+      <h2>试听文本</h2>
+
+      <div class="tabs" id="sceneTabs">
+        <div class="tab active" data-s="0">顾客问句</div>
+        <div class="tab" data-s="1">导购应答</div>
+        <div class="tab" data-s="2">异议处理</div>
+        <div class="tab" data-s="3">自定义</div>
+      </div>
+
+      <textarea id="text">您好，我想看看这款车，续航到底怎么样？跑一天够不够用？</textarea>
+
+      <div class="metrics" id="metrics">
+        <div class="metric"><div class="k">合成耗时</div><div class="v" id="mMs">—</div></div>
+        <div class="metric"><div class="k">音频时长</div><div class="v" id="mDur">—</div></div>
+        <div class="metric"><div class="k">实时率 RTF</div><div class="v" id="mRtf">—</div></div>
+        <div class="metric"><div class="k">缓存</div><div class="v" id="mCache">—</div></div>
+      </div>
+
+      <div class="hint">实时率 = 音频时长 ÷ 合成耗时。大于 1 表示比实时快，陪练场景建议 ≥ 3。</div>
+    </div>
+
+    <div class="card">
+      <h2>批量对比</h2>
+      <div class="hint" style="margin-top:0">同一句台词，用当前筛选下的前 6 个音色依次合成，横向比较音色差异与延迟。</div>
+      <div class="row"><button id="btnBatch">开始批量对比</button></div>
+      <div id="batchResult" style="margin-top:12px"></div>
+    </div>
+
+    <div class="card">
+      <h2>请求日志</h2>
+      <div class="log" id="log">等待操作…</div>
+    </div>
+  </div>
+</div>
+</main>
+
+<script>
+const $ = (s) => document.querySelector(s);
+let VOICES = [], ENGINE = 'kokoro', GENDER = '', CUR = null;
+let currentAudio = null;
+
+const SCENES = [
+  '您好，我想看看这款车，续航到底怎么样？跑一天够不够用？',
+  '哥您眼光真好，这款冠能三代实测续航八十公里，您平时一天骑多远？我帮您算算够不够。',
+  '别的店比你们便宜两百，凭什么我在这儿买？',
+  ''
+];
+
+function log(msg){
+  const el = $('#log');
+  const t = new Date().toLocaleTimeString('zh-CN', {hour12:false});
+  el.textContent = `[${t}] ${msg}\n` + el.textContent;
+}
+
+async function loadHealth(){
+  try{
+    const r = await fetch('/health');
+    const d = await r.json();
+    const k = d.engines.kokoro, e = d.engines.edge;
+    $('#status').textContent = k.ready ? `就绪 · ${k.voices} 音色` : 'Kokoro 待加载';
+    $('#ver').textContent = 'v' + d.version;
+    log(`引擎：kokoro(${k.voices} 音色, ${k.ready?'已加载':'懒加载'}) / edge(${e.ready?'可用':'未装'})`);
+  }catch(err){
+    $('#status').textContent = '服务未连接';
+    $('#status').className = 'badge warn';
+    log('连接服务失败：' + err.message);
+  }
+}
+
+async function loadVoices(){
+  const r = await fetch('/voices' + (ENGINE ? `?engine=${ENGINE}` : ''));
+  const d = await r.json();
+  VOICES = d.voices;
+  renderVoices();
+}
+
+function renderVoices(){
+  const kw = $('#search').value.trim().toLowerCase();
+  const list = VOICES.filter(v =>
+    (!GENDER || v.gender === GENDER) &&
+    (!kw || v.id.toLowerCase().includes(kw) || (v.label||'').toLowerCase().includes(kw))
+  );
+  $('#voiceCount').textContent = list.length;
+  $('#voiceList').innerHTML = list.map(v => `
+    <div class="voice ${CUR===v.id?'sel':''}" data-id="${v.id}">
+      <span class="nm">${v.label}</span>
+      <span class="id">${v.id}</span>
+      <button class="play" data-play="${v.id}">试听</button>
+    </div>`).join('') || '<div class="hint">无匹配音色</div>';
+
+  $('#voiceList').querySelectorAll('.voice').forEach(el => {
+    el.addEventListener('click', (ev) => {
+      if(ev.target.dataset.play) return;
+      CUR = el.dataset.id;
+      renderVoices();
+    });
+  });
+  $('#voiceList').querySelectorAll('.play').forEach(b => {
+    b.addEventListener('click', (ev) => {
+      ev.stopPropagation();
+      CUR = b.dataset.play;
+      renderVoices();
+      speak();
+    });
+  });
+}
+
+async function speak(){
+  if(!CUR){ log('请先选择一个音色'); return; }
+  const text = $('#text').value.trim();
+  if(!text){ log('文本为空'); return; }
+  const speed = parseFloat($('#speed').value);
+  stopAudio();
+  $('#btnSpeak').disabled = true;
+  $('#btnSpeak').textContent = '合成中…';
+  const t0 = performance.now();
+  try{
+    const r = await fetch('/tts', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({text, voice: CUR, engine: ENGINE, speed})
+    });
+    if(!r.ok){
+      const e = await r.json().catch(()=>({detail:'HTTP '+r.status}));
+      throw new Error(e.detail || 'HTTP '+r.status);
+    }
+    const blob = await r.blob();
+    const ms = Math.round(performance.now() - t0);
+    const cache = r.headers.get('X-Cache');
+    const synthMs = r.headers.get('X-Synth-Ms');
+    const dur = r.headers.get('X-Duration');
+    const rtf = r.headers.get('X-RTF');
+
+    $('#mMs').innerHTML = `${synthMs||ms}<small> ms</small>`;
+    $('#mDur').innerHTML = `${dur||'?'}<small> s</small>`;
+    $('#mRtf').innerHTML = `${rtf||'?'}`;
+    $('#mCache').textContent = cache === 'hit' ? '命中' : '未命中';
+
+    const url = URL.createObjectURL(blob);
+    currentAudio = new Audio(url);
+    currentAudio.play();
+    log(`合成 ${CUR} · ${ms}ms · 缓存${cache==='hit'?'命中':'未命中'} · ${dur}s 音频`);
+  }catch(err){
+    log('失败：' + err.message);
+    alert('合成失败：' + err.message);
+  }finally{
+    $('#btnSpeak').disabled = false;
+    $('#btnSpeak').textContent = '合成并播放';
+  }
+}
+
+function stopAudio(){
+  if(currentAudio){ currentAudio.pause(); currentAudio = null; }
+}
+
+async function batch(){
+  const text = $('#text').value.trim();
+  if(!text){ log('文本为空'); return; }
+  const speed = parseFloat($('#speed').value);
+  const list = VOICES.filter(v => !GENDER || v.gender===GENDER).slice(0,6);
+  if(!list.length){ log('无可对比音色'); return; }
+  $('#batchResult').innerHTML = '<div class="hint">合成中…</div>';
+  const rows = [];
+  for(const v of list){
+    const t0 = performance.now();
+    try{
+      const r = await fetch('/tts', {
+        method:'POST', headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({text, voice:v.id, engine:ENGINE, speed})
+      });
+      const ms = Math.round(performance.now() - t0);
+      const dur = r.headers.get('X-Duration') || '?';
+      const rtf = r.headers.get('X-RTF') || '?';
+      const blob = await r.blob();
+      rows.push(`<div class="voice" style="cursor:default">
+        <span class="nm">${v.label}</span>
+        <span class="id">${v.id}</span>
+        <span class="id" style="color:var(--brand)">${ms}ms · ${dur}s · RTF ${rtf}</span>
+        <button class="play" data-batch="${URL.createObjectURL(blob)}">播放</button>
+      </div>`);
+    }catch(e){
+      rows.push(`<div class="voice"><span class="nm">${v.id}</span><span class="id" style="color:var(--brand)">失败</span></div>`);
+    }
+  }
+  $('#batchResult').innerHTML = rows.join('');
+  $('#batchResult').querySelectorAll('[data-batch]').forEach(b=>{
+    b.addEventListener('click', ()=>{ stopAudio(); currentAudio = new Audio(b.dataset.batch); currentAudio.play(); });
+  });
+  log(`批量对比完成，${list.length} 个音色`);
+}
+
+// 事件绑定
+$('#engine').addEventListener('change', async (e)=>{
+  ENGINE = e.target.value; CUR = null;
+  await loadVoices();
+  log('切换引擎：' + ENGINE);
+});
+$('#genderChips').addEventListener('click', e=>{
+  if(!e.target.dataset.g && e.target.dataset.g !== '') return;
+  document.querySelectorAll('#genderChips .chip').forEach(c=>c.classList.remove('active'));
+  e.target.classList.add('active');
+  GENDER = e.target.dataset.g;
+  renderVoices();
+});
+$('#search').addEventListener('input', renderVoices);
+$('#speed').addEventListener('input', e=>{
+  $('#speedVal').textContent = parseFloat(e.target.value).toFixed(2).replace(/0$/,'') + '×';
+});
+$('#btnSpeak').addEventListener('click', speak);
+$('#btnStop').addEventListener('click', stopAudio);
+$('#btnBatch').addEventListener('click', batch);
+$('#sceneTabs').addEventListener('click', e=>{
+  if(!e.target.dataset.s) return;
+  document.querySelectorAll('#sceneTabs .tab').forEach(t=>t.classList.remove('active'));
+  e.target.classList.add('active');
+  const s = SCENES[parseInt(e.target.dataset.s)];
+  if(s) $('#text').value = s;
+});
+
+(async function init(){
+  await loadHealth();
+  await loadVoices();
+  const first = VOICES.find(v=>v.gender==='female') || VOICES[0];
+  if(first){ CUR = first.id; renderVoices(); }
+})();
+</script>
+</body>
+</html>

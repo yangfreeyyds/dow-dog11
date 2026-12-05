@@ -1,5 +1,5 @@
 import { probeCloud, APP_ID, nowISO } from '@/server/repo';
-import { voiceConfigured, ASR_MODEL, CHAT_MODEL, DEFAULT_VOICE } from '@/server/voice';
+import { voiceConfigured, ASR_MODEL, CHAT_MODEL, DEFAULT_VOICE, localTtsHealth } from '@/server/voice';
 import { ok, fail, preflight } from '@/server/http';
 
 export const runtime = 'nodejs';
@@ -10,16 +10,23 @@ export async function OPTIONS() { return preflight(); }
 export async function GET() {
   try {
     const linked = await probeCloud(true);
+    const localTts = await localTtsHealth();
     return ok({
       appId: APP_ID,
       source: linked ? 'cloud' : 'file',
       cloudLinked: linked,
       time: nowISO(),
       service: 'yadea-trainer-api',
-      version: '3.0.0',
+      version: '3.1.0',
       voice: {
         asr: { configured: voiceConfigured(), model: ASR_MODEL },
-        tts: { configured: true, engine: 'edge-tts', defaultVoice: DEFAULT_VOICE },
+        tts: {
+          configured: true,
+          engine: localTts.ok ? 'kokoro-local' : 'edge-tts',
+          defaultVoice: DEFAULT_VOICE,
+          local: localTts.ok,
+          localUrl: localTts.url,
+        },
         chat: { configured: voiceConfigured(), model: CHAT_MODEL },
       },
       message: linked

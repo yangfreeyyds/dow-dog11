@@ -28,7 +28,7 @@ export interface ApiRecord {
   data_status: string;
 }
 
-interface UniRes { statusCode: number; data: unknown }
+interface UniRes { statusCode: number; data: unknown; header?: Record<string, string> }
 
 function request<T>(path: string, method: 'GET' | 'POST' | 'PUT' | 'DELETE' = 'GET', data?: unknown, timeout = 15000): Promise<T> {
   return new Promise((resolve, reject) => {
@@ -52,7 +52,7 @@ function request<T>(path: string, method: 'GET' | 'POST' | 'PUT' | 'DELETE' = 'G
 }
 
 /** 二进制响应（语音合成） */
-function requestBinary(path: string, data: unknown, timeout = 25000): Promise<ArrayBuffer> {
+function requestBinary(path: string, data: unknown, timeout = 25000): Promise<{ buffer: ArrayBuffer; mime: string }> {
   return new Promise((resolve, reject) => {
     uni.request({
       url: BASE + path,
@@ -62,8 +62,14 @@ function requestBinary(path: string, data: unknown, timeout = 25000): Promise<Ar
       responseType: 'arraybuffer',
       timeout,
       success: (res: UniRes) => {
-        if (res.statusCode >= 200 && res.statusCode < 300) resolve(res.data as ArrayBuffer);
-        else reject(new Error(`语音合成失败（HTTP ${res.statusCode}）`));
+        if (res.statusCode >= 200 && res.statusCode < 300) {
+          // 本地 Kokoro 返回 audio/wav，云端返回 audio/mpeg，按响应头取真实类型
+          const h = (res.header || {}) as Record<string, string>;
+          const mime = h['content-type'] || h['Content-Type'] || 'audio/mpeg';
+          resolve({ buffer: res.data as ArrayBuffer, mime });
+        } else {
+          reject(new Error(`语音合成失败（HTTP ${res.statusCode}）`));
+        }
       },
       fail: (err: { errMsg?: string }) => reject(new Error(err.errMsg || '语音合成请求失败')),
     });
@@ -103,9 +109,9 @@ export const api = {
   asr: (audioBase64: string, mime = 'audio/wav') =>
     request<{ ok: boolean; text: string; model: string; ms: number; empty?: boolean }>('/asr', 'POST', { audio: audioBase64, mime }, 30000),
 
-  /** 文字 → 语音（edge-tts），返回 MP3 二进制 */
-  tts: (text: string, opts: { voice?: string; rate?: string } = {}) =>
-    requestBinary('/tts', { text, voice: opts.voice, rate: opts.rate }),
+  /** 文字 → 语音（本地 Kokoro 优先，降级 edge-tts），返回音频与真实 MIME */
+  tts: (text: string, opts: { voice?: string; rate?: string; speed?: number } = {}) =>
+    requestBinary('/tts', { text, voice: opts.voice, rate: opts.rate, speed: opts.speed }),
 
   /** 实时对话：把本地规则引擎给出的脚本台词改写成人设口吻 */
   chat: (payload: {

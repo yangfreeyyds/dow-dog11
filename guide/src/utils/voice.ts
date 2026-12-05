@@ -194,14 +194,30 @@ function playUrl(url: string): Promise<void> {
 
 export type SpeakSource = 'server' | 'browser' | 'none';
 
-/** 播报一句话：优先服务端 edge-tts，失败回退浏览器朗读 */
-export async function speak(text: string, opts: { voice?: string; rate?: string } = {}): Promise<SpeakSource> {
+/**
+ * 播报一句话：优先本地 Kokoro（服务端降级 edge-tts），失败回退浏览器朗读。
+ *
+ * 长句走「按句流水线」：先合成第一段立刻开口，同时在后台预取后续段。
+ * 本地 Kokoro 整句合成 45 字要 2.2s，但首段只要 0.7s，开口等待差别很明显。
+ * 短句（≤24 字）走整句，避免切得太碎影响语调连贯。
+ */
+export async function speak(text: string, opts: { voice?: string; rate?: string; speed?: number } = {}): Promise<SpeakSource> {
   const clean = String(text || '').replace(/（[^）]*）/g, '').trim();
   if (!clean) return 'none';
   stopSpeak();
+
+  if (clean.length > 24) {
+    try {
+      return await speakSegmented(clean, opts);
+    } catch {
+      /* 分段失败回退整体合成 */
+    }
+  }
+
   try {
-    const buf = await api.tts(clean, opts);
-    const blob = new Blob([buf], { type: 'audio/mpeg' });
+    const { buffer, mime } = await api.tts(clean, opts);
+    // 本地引擎返回 WAV，云端返回 MP3，必须按实际类型构造 Blob，否则播放器解不出来
+    const blob = new Blob([buffer], { type: mime || 'audio/mpeg' });
     lastUrl = URL.createObjectURL(blob);
     await playUrl(lastUrl);
     return 'server';
@@ -218,4 +234,46 @@ export async function speak(text: string, opts: { voice?: string; rate?: string 
     } catch { /* ignore */ }
   }
   return 'none';
+}
+
+/** 按句分段播报：边播边取，首段出声最快 */
+async function speakSegmented(
+  text: string,
+  opts: { voice?: string; rate?: string; speed?: number },
+): Promise<SpeakSource> {
+  const segs = splitForSpeech(text);
+  if (segs.length <= 1) throw new Error('无需分段');
+
+  // 取一段并带出它的真实 MIME（本地 WAV / 云端 MP3）
+  const fetchSeg = (s: string) => api.tts(s, opts).then((r) => ({ buffer: r.buffer, mime: r.mime }));
+
+  // 预取队列：先拿第一段，其余在当前段播放时并行取
+  let next: Promise<{ buffer: ArrayBuffer; mime: string }> | null = fetchSeg(segs[0]);
+  for (let i = 0; i < segs.length; i++) {
+    const cur = await next!;
+    // 提前发起下一段，与当前段播放并行
+    next = i + 1 < segs.length ? fetchSeg(segs[i + 1]) : null;
+
+    const blob = new Blob([cur.buffer], { type: cur.mime || 'audio/wav' });
+    const url = URL.createObjectURL(blob);
+    try {
+      await playUrl(url);
+    } finally {
+      try { URL.revokeObjectURL(url); } catch { /* ignore */ }
+    }
+  }
+  return 'server';
+}
+
+/** 按中文标点切句，短句合并到 12 字以上，避免碎片化 */
+function splitForSpeech(text: string): string[] {
+  const parts = text.split(/(?<=[。！？；，、!?;,\n])/);
+  const out: string[] = [];
+  let buf = '';
+  for (const p of parts) {
+    buf += p;
+    if (buf.trim().length >= 12) { out.push(buf); buf = ''; }
+  }
+  if (buf.trim()) out.push(buf);
+  return out.filter((s) => s.trim());
 }
