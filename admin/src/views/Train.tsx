@@ -5,16 +5,18 @@ import { useApp } from '../store';
 import { createSession, openingLine, nextCustomerReply } from '../mock/customerEngine';
 import { scoreSession } from '../mock/scoreEngine';
 import { llmChat } from '../api/chat';
+import { api } from '../api/client';
 import type { LlmMessage } from '../api/chat';
 import { Card, PageHead, Tag, Button } from '../components/ui';
 import type { Row, ChatMessage, Report, Settings, SessionState } from '../types';
+import type { GlobalRules, SceneConfig } from '../types/config';
 import { WEAK_THRESHOLD } from '../config';
 
 const SYSTEM_PROMPT = `你是「雅迪导购陪练官」模式A：演到店顾客。每次只说1到2句大白话，一次只抛一个问题或情绪；不替导购说话、不点评、不教学、不报参数数字；不主动交代里程/载人/充电/预算/上牌信息，被问到才一点点说；每轮留一个疑问或价格犹豫；记住导购承诺、专抓前后矛盾；导购越权承诺立刻追问「这话能写进合同吗」；不出戏、不解释规则、不加旁白括号。车型、价格、续航、质保、上牌一律以门店知识库为准，库里没有只说【以官方参数为准】【以门店当日政策为准】【以保修卡条款为准】【以当地交管规定为准】【待门店确认】。`;
 
 const QUICK = ['结束训练', '重练', '难度+', '难度-', '暂停', '返回大厅'];
 
-function buildRecord(report: Report, settings: Settings, session: SessionState): Row {
+function buildRecord(report: Report, settings: Settings, session: SessionState, weakThreshold = WEAK_THRESHOLD): Row {
   const dims = report.dimensions;
   const handed = /转店长|售后专员|转人工|店长出面|专人处理|对接售后/.test(session.guideTurns.join(''));
   return {
@@ -26,7 +28,7 @@ function buildRecord(report: Report, settings: Settings, session: SessionState):
     total: String(report.totalScore),
     d1: String(dims[0]?.score ?? 0), d2: String(dims[1]?.score ?? 0), d3: String(dims[2]?.score ?? 0),
     d4: String(dims[3]?.score ?? 0), d5: String(dims[4]?.score ?? 0),
-    weak: dims.filter((d) => d.score < WEAK_THRESHOLD).map((d) => d.key).join('、') || '无',
+    weak: dims.filter((d) => d.score < weakThreshold).map((d) => d.key).join('、') || '无',
     redlineFlag: report.redLines.length ? '有' : '无',
     redlineDetail: report.redLines.join('、') || '—',
     handoff: handed ? '是' : '否', passed: report.passed ? '是' : '否',
@@ -46,10 +48,19 @@ export default function Train() {
   const [busy, setBusy] = useState(false);
   const boxRef = useRef<HTMLDivElement>(null);
 
+  // 后台配置：演示模式与导购端、实时语音共用同一份规则与场景配置
+  const [rules, setRules] = useState<GlobalRules | undefined>(undefined);
+  const [sceneConfigs, setSceneConfigs] = useState<SceneConfig[]>([]);
+  useEffect(() => {
+    void api.getConfig().then((r) => setRules(r.rules)).catch(() => { /* 用引擎默认值 */ });
+    void api.getScenes().then((r) => setSceneConfigs(r.scenes)).catch(() => { /* 用引擎默认值 */ });
+  }, []);
+
   const personas = tables.personas || [];
   const scenes = tables.scenes || [];
   const persona = personas.find((p) => p.id === trainConfig.personaId) || personas[0];
   const scene = scenes.find((s) => s.id === trainConfig.sceneId) || scenes[0];
+  const sceneConfig = sceneConfigs.find((s) => s.id === scene?.id);
 
   useEffect(() => {
     if (session) return;
@@ -59,7 +70,7 @@ export default function Train() {
     }
     const s = createSession(persona, scene, trainConfig.difficulty);
     setSession(s);
-    setMessages([{ role: 'customer', text: openingLine(scene, trainConfig.difficulty), turn: 0 }]);
+    setMessages([{ role: 'customer', text: openingLine(scene, trainConfig.difficulty, sceneConfig), turn: 0 }]);
   }, [session]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
@@ -71,9 +82,10 @@ export default function Train() {
     const report = scoreSession(session, {
       persona, scene, pressures: tables.pressures || [],
       learner: settings.learner || '未填写', store: settings.store || '未填写',
+      rules, sceneConfig,
     });
     setReport(report);
-    addRecord(buildRecord(report, settings, session));
+    addRecord(buildRecord(report, settings, session, rules?.weakThreshold ?? WEAK_THRESHOLD));
     navigate('report');
   };
 
@@ -116,6 +128,7 @@ export default function Train() {
 
     const res = nextCustomerReply(session, text, {
       persona, scene, pressures: tables.pressures || [], qa: tables.qa || [],
+      rules, sceneConfig,
     });
     setSession(res.state);
     let reply = res.reply;

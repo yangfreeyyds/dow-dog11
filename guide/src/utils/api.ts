@@ -7,6 +7,11 @@
 const BASE = ((import.meta as unknown as { env?: Record<string, string | undefined> }).env?.VITE_API_BASE || '/api').replace(/\/+$/, '');
 export const APP_ID = 'wbapp_waJR5D091g1xJ5SpGVI46X';
 
+import type { SceneLite } from './config-types';
+import type {
+  CourseLite, AttemptLite, ExamStart, ExamResult, ReviewItem,
+} from './learn-types';
+
 export interface ApiRecord {
   record_id: string;
   store_id: string;
@@ -117,4 +122,121 @@ export const api = {
     guideText?: string;
     history?: { role: string; text: string }[];
   }) => request<{ ok: boolean; reply: string; kind: string; source: 'llm' | 'local'; ms: number }>('/chat', 'POST', payload, 12000),
+
+  /* ---------------- 陪练配置 ---------------- */
+
+  /** 场景配置（后台可配）：大厅按它显示场景、难度范围与适用人设 */
+  getSceneConfigs: () =>
+    request<{ ok: boolean; scenes: SceneLite[]; source: string }>('/config/scenes', 'GET', undefined, 12000),
+
+  /* ---------------- 教学 · 考试 ---------------- */
+
+  /** 一次拉齐：课程 + 章节 + 试卷概要 + 学习进度 + 考试记录 */
+  learnBootstrap: (guideId: string) =>
+    request<{
+      ok: boolean;
+      courses: CourseLite[];
+      attempts: AttemptLite[];
+      stats: { courses: number; questions: number; drawable: number };
+      source: string;
+    }>(`/learn${qs({ guideId })}`, 'GET', undefined, 15000),
+
+  /** 标记章节学完（幂等），立即写云端 */
+  markChapter: (payload: { guideId: string; courseId: string; chapterId: string }) =>
+    request<{ ok: boolean; source: string }>('/learn/progress', 'POST', payload, 12000),
+
+  /** 开始考试：服务端抽题，只下发题面与选项 */
+  examStart: (payload: { paperId: string; guideId: string }) =>
+    request<ExamStart & { ok: boolean }>('/exam/start', 'POST', payload, 15000),
+
+  /** 交卷：服务端判分，返回成绩、薄弱维度、推荐陪练场景与题目解析 */
+  examSubmit: (payload: {
+    attemptId: string;
+    paperId: string;
+    answers: Record<string, unknown>;
+    guideId?: string;
+    guideName?: string;
+    storeName?: string;
+    startedAt?: string;
+  }) => request<{ ok: boolean; attempt: ExamResult; review: ReviewItem[]; source: string }>(
+    '/exam/submit', 'POST', payload, 20000,
+  ),
+
+  /* ---------------- 文本会话（与实时语音共用服务端引擎与配置） ---------------- */
+
+  sessionStart: (payload: { personaId: string; sceneId: string; difficulty: number }) =>
+    request<{
+      ok: boolean;
+      sessionId: string;
+      firstLine: string;
+      difficulty: number;
+      persona: Record<string, string>;
+      scene: Record<string, string>;
+    }>('/session/start', 'POST', payload, 12000),
+
+  sessionTurn: (payload: {
+    sessionId: string;
+    guideText: string;
+    personaId?: string;
+    sceneId?: string;
+    difficulty?: number;
+  }) => request<{
+    ok: boolean;
+    sessionId: string;
+    reply: string;
+    directive: string;
+    kind: string;
+    source: 'llm' | 'local';
+    turn: number;
+  }>('/session/turn', 'POST', payload, 20000),
+
+  sessionFinish: (payload: {
+    sessionId: string;
+    guideName?: string;
+    storeName?: string;
+    guideId?: string;
+    storeId?: string;
+  }) => request<{
+    ok: boolean;
+    report: Record<string, unknown>;
+    record: ApiRecord;
+    synced: boolean;
+    source: string;
+  }>('/session/finish', 'POST', payload, 20000),
+
+  /** 实时语音对话：签发 LiveKit 房间令牌并创建后端会话 */
+  voiceToken: (payload: {
+    personaId: string;
+    sceneId: string;
+    difficulty: number;
+    guideName?: string;
+    storeName?: string;
+    guideId?: string;
+    storeId?: string;
+  }) => request<{
+    ok: boolean;
+    token: string;
+    url: string;
+    room: string;
+    sessionId: string;
+    firstLine: string;
+    difficulty: number;
+    persona: { id: string; name: string };
+    scene: { id: string; name: string };
+  }>('/voice/token', 'POST', payload, 15000),
+
+  /** 结束实时语音会话：后端评分并写入共享成绩库 */
+  voiceFinish: (payload: {
+    sessionId: string;
+    guideName?: string;
+    storeName?: string;
+    guideId?: string;
+    storeId?: string;
+  }) => request<{
+    ok: boolean;
+    report: Record<string, unknown>;
+    record: ApiRecord;
+    synced: boolean;
+    source: string;
+  }>('/voice/finish', 'POST', payload, 20000),
 };

@@ -38,6 +38,10 @@ export const OFFICIAL_TERMS = [
 export const MENU = [
   { route: 'dashboard', label: '总览驾驶舱', icon: '◱', path: '/' },
   { route: 'records', label: '成绩明细', icon: '▥', path: '/records' },
+  { route: 'courses', label: '课程与章节', icon: '▤', path: '/courses' },
+  { route: 'exams', label: '题库与试卷', icon: '✎', path: '/exams' },
+  { route: 'scenes', label: '场景配置', icon: '◈', path: '/scenes' },
+  { route: 'rules', label: '全局规则', icon: '⚖', path: '/rules' },
   { route: 'knowledge', label: '知识库管理', icon: '▦', path: '/knowledge' },
   { route: 'storeData', label: '门店资料', icon: '▧', path: '/store-data' },
   { route: 'settings', label: '系统与同步', icon: '⚙', path: '/settings' },
@@ -54,6 +58,10 @@ export const DEMO_MENU = [
 export const ROUTE_PATHS: Record<string, string> = {
   dashboard: '/',
   records: '/records',
+  courses: '/courses',
+  exams: '/exams',
+  scenes: '/scenes',
+  rules: '/rules',
   knowledge: '/knowledge',
   storeData: '/store-data',
   settings: '/settings',

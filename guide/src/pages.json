@@ -5,6 +5,22 @@
       "style": { "navigationBarTitleText": "陪练大厅" }
     },
     {
+      "path": "pages/learn/index",
+      "style": { "navigationBarTitleText": "学习中心" }
+    },
+    {
+      "path": "pages/learn/course",
+      "style": { "navigationBarTitleText": "课程学习" }
+    },
+    {
+      "path": "pages/exam/index",
+      "style": { "navigationBarTitleText": "考试" }
+    },
+    {
+      "path": "pages/exam/result",
+      "style": { "navigationBarTitleText": "考试成绩" }
+    },
+    {
       "path": "pages/train/index",
       "style": { "navigationBarTitleText": "对话训练" }
     },
@@ -30,6 +46,7 @@
     "borderStyle": "black",
     "list": [
       { "pagePath": "pages/hall/index", "text": "陪练大厅" },
+      { "pagePath": "pages/learn/index", "text": "学习中心" },
       { "pagePath": "pages/train/index", "text": "对话训练" },
       { "pagePath": "pages/report/index", "text": "评分报告" },
       { "pagePath": "pages/profile/index", "text": "我的" }

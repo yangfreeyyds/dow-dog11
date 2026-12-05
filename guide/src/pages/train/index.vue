@@ -52,6 +52,19 @@
         </view>
       </view>
 
+      <!-- 实时语音对话（LiveKit WebRTC，可插话打断） -->
+      <view class="livebar">
+        <view v-if="!liveOn" class="live-btn" @click="startLive">🎧 实时语音对话（可插话）</view>
+        <template v-else>
+          <view class="live-status" :class="liveState">
+            <text class="dot" />
+            <text>{{ liveText }}</text>
+          </view>
+          <view class="live-end" @click="stopLive">结束并生成报告</view>
+        </template>
+        <view v-if="liveMsg" class="live-msg">{{ liveMsg }}</view>
+      </view>
+
       <view class="inputbar">
         <input
           v-model="input"
@@ -72,13 +85,114 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onUnmounted, ref } from 'vue';
+import { computed, onUnmounted, ref, watch } from 'vue';
 import { state, sendGuideText, finishSession, restart as restartSession, profileReady, saveVoice } from '../../store';
 import { startRecording, stopRecording, cancelRecording, recognize, stopSpeak, MAX_SECONDS } from '../../utils/voice';
+import { joinVoice, leaveVoice, onVoiceState, onVoiceChat, currentSessionId } from '../../utils/realtime';
+import { api } from '../../utils/api';
+import { toMobileReport } from '../../utils/report-map';
+import { learnState } from '../../utils/learn-store';
 
 const input = ref('');
 const recording = ref(false);
 let autoStop: ReturnType<typeof setTimeout> | null = null;
+
+/* ---------------- 实时语音对话 ---------------- */
+const liveOn = ref(false);
+const liveState = ref<'idle' | 'connecting' | 'listening' | 'speaking' | 'error'>('idle');
+const liveMsg = ref('');
+const liveText = computed(() => ({
+  idle: '未连接',
+  connecting: '正在接通…',
+  listening: '你在说 · 顾客在听',
+  speaking: '顾客正在说话（可随时插话）',
+  error: '连接异常',
+}[liveState.value]));
+
+onVoiceState((s, msg) => {
+  liveState.value = s;
+  if (msg) liveMsg.value = msg;
+});
+
+/** 实时对话的文本同步到聊天区（导购识别结果 + 顾客回复） */
+onVoiceChat((m) => {
+  const s = state.session;
+  if (!s) return;
+  // 实时会话的开场白与本地会话开场白相同，避免重复显示
+  const last = state.messages[state.messages.length - 1];
+  if (last && last.role === m.type && last.text === m.text) return;
+  state.messages.push({
+    idx: state.messages.length,
+    role: m.type,
+    who: m.type === 'guide' ? '我（导购）' : `${s.persona.name}（顾客）`,
+    text: m.text,
+    via: m.type === 'guide' ? 'asr' : undefined,
+  });
+});
+
+async function startLive() {
+  const s = state.session;
+  if (!s || liveOn.value) return;
+  liveMsg.value = '';
+  stopSpeak();
+  cancelRecording();
+  recording.value = false;
+  try {
+    await joinVoice({
+      personaId: s.persona.id,
+      sceneId: s.scene.id,
+      difficulty: s.difficulty,
+      guideName: state.profile.guideName,
+      storeName: state.profile.storeName,
+      guideId: state.profile.guideId,
+      storeId: state.profile.storeId,
+    });
+    liveOn.value = true;
+  } catch (e) {
+    liveOn.value = false;
+    liveMsg.value = `无法开始实时对话：${e instanceof Error ? e.message : String(e)}`;
+  }
+}
+
+/**
+ * 考后补弱一键进语音：成绩页点「用语音练」→ 大厅开训 → 这里自动接通。
+ * 等 messages 出来再接（flush: post），这样 startLive 里的 stopSpeak()
+ * 能把本地播报的开场白停掉，避免和顾客实时语音叠在一起。
+ */
+watch(
+  () => state.messages.length,
+  (n) => {
+    if (!n || !learnState.presetVoice || !state.session) return;
+    learnState.presetVoice = false;
+    void startLive();
+  },
+  { flush: 'post' },
+);
+
+async function stopLive() {
+  const s = state.session;
+  const sid = currentSessionId();
+  await leaveVoice();
+  liveOn.value = false;
+  if (!s || !sid) return;
+  try {
+    const r = await api.voiceFinish({
+      sessionId: sid,
+      guideName: state.profile.guideName,
+      storeName: state.profile.storeName,
+      guideId: state.profile.guideId,
+      storeId: state.profile.storeId,
+    });
+    state.report = toMobileReport(r.report, {
+      personaId: s.persona.id, personaName: s.persona.name,
+      sceneId: s.scene.id, sceneName: s.scene.name,
+      difficulty: s.difficulty, turns: s.turn,
+    });
+    uni.switchTab({ url: '/pages/report/index' });
+  } catch (e) {
+    liveMsg.value = `生成报告失败：${e instanceof Error ? e.message : String(e)}`;
+  }
+}
 
 const askedCount = computed(() => {
   const s = state.session;
@@ -165,6 +279,7 @@ onUnmounted(() => {
   if (autoStop) clearTimeout(autoStop);
   cancelRecording();
   stopSpeak();
+  void leaveVoice();
 });
 </script>
 
@@ -284,5 +399,70 @@ onUnmounted(() => {
 
 .send.busy {
   opacity: 0.5;
+}
+
+/* ---------------- 实时语音对话 ---------------- */
+.livebar {
+  padding: 0 24rpx 16rpx;
+}
+
+.live-btn {
+  height: 88rpx;
+  line-height: 88rpx;
+  text-align: center;
+  border-radius: 999rpx;
+  background: #111;
+  color: #fff;
+  font-size: 30rpx;
+  font-weight: 700;
+}
+
+.live-status {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  height: 88rpx;
+  padding: 0 28rpx;
+  border-radius: 999rpx;
+  background: #f5f5f5;
+  font-size: 28rpx;
+  color: #333;
+}
+
+.live-status .dot {
+  width: 18rpx;
+  height: 18rpx;
+  border-radius: 50%;
+  background: #999;
+}
+
+.live-status.listening .dot {
+  background: #07c160;
+}
+
+.live-status.speaking .dot {
+  background: #e60012;
+}
+
+.live-status.error .dot {
+  background: #ff9500;
+}
+
+.live-end {
+  margin-top: 16rpx;
+  height: 80rpx;
+  line-height: 80rpx;
+  text-align: center;
+  border-radius: 999rpx;
+  border: 2rpx solid #e60012;
+  color: #e60012;
+  font-size: 28rpx;
+  font-weight: 700;
+}
+
+.live-msg {
+  margin-top: 12rpx;
+  font-size: 24rpx;
+  color: #ff9500;
 }
 </style>

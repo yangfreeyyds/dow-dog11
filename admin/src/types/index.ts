@@ -1,5 +1,8 @@
 export type Row = Record<string, string>;
 
+import type { StepCheck } from './config';
+export type { StepCheck };
+
 export interface Column {
   key: string;
   label: string;
@@ -43,6 +46,18 @@ export interface TrainConfig {
   difficulty: number;
 }
 
+export interface AskedQa {
+  id: string;
+  category: string;
+  question: string;
+  keywords: string;
+  answer: string;
+  redline: string;
+  ref: string;
+  /** 顾客提出该问题的轮次；导购的回答从下一轮开始算 */
+  turn: number;
+}
+
 export interface SessionState {
   personaId: string;
   personaName: string;
@@ -61,6 +76,12 @@ export interface SessionState {
   objectionIndex: number;
   softened: boolean;
   startAt: number;
+  /** 本场已被顾客问过的知识库问答对 */
+  qaAsked: AskedQa[];
+  /** 已完成的必经环节 ID */
+  stepsDone?: string[];
+  /** 顾客已推进过的环节 ID（每个环节只主动推进一次） */
+  stepsPrompted?: string[];
 }
 
 export interface DimensionScore {
@@ -72,6 +93,18 @@ export interface DimensionScore {
 export interface WeaknessFocus {
   name: string;
   points: string[];
+}
+
+/** 单条问答对的作答核对结果 */
+export interface QaCheck {
+  id: string;
+  question: string;
+  coverage: number;
+  hit: string[];
+  miss: string[];
+  standard: string;
+  ref: string;
+  category: string;
 }
 
 export interface Report {
@@ -87,4 +120,8 @@ export interface Report {
   meta: { personaId: string; personaName: string; sceneId: string; sceneName: string; turns: number; minutes: number; date: string };
   weaknessFocus: WeaknessFocus;
   nextSteps: string[];
+  /** 知识库问答对作答核对（来自文档生成的问答对） */
+  qaChecks: QaCheck[];
+  /** 必经环节完成情况（来自场景配置） */
+  stepChecks: StepCheck[];
 }

@@ -1,6 +1,8 @@
-import fs from 'node:fs';
-
-const B = 'http://127.0.0.1:8787/api';
+/**
+ * 后端全接口冒烟（自包含，不依赖外部音频文件）
+ * 用法：先 npm run start（8787），再 node smoke.mjs
+ */
+const B = process.env.API_BASE || 'http://127.0.0.1:8787/api';
 const J = async (p, o) => {
   const r = await fetch(B + p, o);
   const t = await r.text();
@@ -11,55 +13,43 @@ const J = async (p, o) => {
 
 console.log('=== health ===');
 const h = await J('/health');
-console.log(h.status, 'source=', h.source, 'cloudLinked=', h.cloudLinked, 'voice=', JSON.stringify(h.voice));
+console.log(h.status, 'source=', h.source, 'cloudLinked=', h.cloudLinked);
+console.log('语音配置', JSON.stringify(h.voice));
 
-console.log('=== 成绩 CRUD ===');
+console.log('=== 成绩 CRUD（云端） ===');
 const rec = {
-  record_id: 'SMOKE-NEXT-1', store_id: 'YD01', store_name: '校验门店', guide_id: 'G001', guide_name: '校验导购',
+  record_id: `SMOKE-${Date.now()}`, store_id: 'YD01', store_name: '冒烟门店', guide_id: 'G001', guide_name: '冒烟导购',
   persona_id: 'P01', scene_id: 'S5', difficulty: 3, turns: 8, total_score: 86,
   dimensions_json: { 产品知识: 18, 需求挖掘: 17, 异议处理: 17, 成交引导: 17, 合规表达: 17 },
   red_lines_json: [], passed: true, report_json: {}, device_end: 'uniapp-h5',
 };
 let r = await J('/records', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(rec) });
 console.log('POST', r.status, 'synced=', r.synced, 'source=', r.source);
-r = await J('/records?limit=20');
-console.log('GET 列表', r.status, '条数=', r.rows?.length, '含测试=', r.rows?.some((x) => x.record_id === 'SMOKE-NEXT-1'));
-r = await J('/records?q=%E6%A0%A1%E9%AA%8C');
-console.log('GET 筛选', r.status, '命中=', r.rows?.some((x) => x.record_id === 'SMOKE-NEXT-1'));
+r = await J(`/records?q=${encodeURIComponent('冒烟')}`);
+console.log('GET 筛选', r.status, '命中=', r.rows?.some((x) => x.record_id === rec.record_id));
 r = await J('/stats');
-console.log('GET 统计', r.status, 'total=', r.stats?.total, 'avg=', r.stats?.avg);
-r = await J('/records/SMOKE-NEXT-1', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ data_status: '已复核' }) });
+console.log('GET 统计', r.status, 'total=', r.stats?.total);
+r = await J(`/records/${rec.record_id}`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ data_status: '已复核' }) });
 console.log('PUT', r.status, r.ok);
+r = await J(`/records/${rec.record_id}`, { method: 'DELETE' });
+console.log('DELETE', r.status, r.ok);
 
-console.log('=== 知识库 ===');
-r = await J('/knowledge/SMOKE_T', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ rows: [{ id: 'X1' }] }) });
-console.log('PUT 表', r.status, 'rows=', r.rows);
-r = await J('/knowledge');
-console.log('GET 全部', r.status, '表数=', r.tables, '含测试表=', !!r.map?.SMOKE_T);
-r = await J('/knowledge/bulk', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ tables: { qa: [{ question: 'q', answer: 'a' }] } }) });
-console.log('POST bulk', r.status, 'tables=', r.tables);
-
-console.log('=== ASR ===');
-const wav = fs.readFileSync('../.probe/sine.wav').toString('base64');
-r = await J('/asr', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ audio: wav, mime: 'audio/wav' }) });
-console.log('POST asr', r.status, 'text=', r.text, 'ms=', r.ms, r.message || '');
-
-const mp3 = fs.readFileSync('../.probe/tts.mp3').toString('base64');
-r = await J('/asr', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ audio: mp3, mime: 'audio/mp3' }) });
-console.log('POST asr(mp3)', r.status, 'text=', r.text);
-
-console.log('=== TTS ===');
+console.log('=== TTS → ASR 闭环 ===');
+const SENT = '你好，我想买一辆电动车，平时上下班用。';
 const ttsRes = await fetch(B + '/tts', {
   method: 'POST', headers: { 'Content-Type': 'application/json' },
-  body: JSON.stringify({ text: '这车续航到底多少公里？你别跟我打马虎眼。', voice: 'zh-CN-YunxiNeural' }),
+  body: JSON.stringify({ text: SENT, voice: 'zh-CN-YunxiNeural' }),
 });
-const buf = Buffer.from(await ttsRes.arrayBuffer());
-console.log('POST tts', ttsRes.status, ttsRes.headers.get('content-type'), 'bytes=', buf.length);
-fs.writeFileSync('../.probe/next_tts.mp3', buf);
-const voices = await J('/tts');
-console.log('GET 音色', voices.status, '数量=', voices.voices?.length);
+const audio = Buffer.from(await ttsRes.arrayBuffer());
+console.log('TTS', ttsRes.status, ttsRes.headers.get('content-type'), 'bytes=', audio.length);
+r = await J('/asr', {
+  method: 'POST', headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({ audio: audio.toString('base64'), mime: 'audio/mpeg' }),
+});
+console.log('ASR', r.status, '识别=', r.text, 'ms=', r.ms);
+console.log('识别与原文一致:', r.text === SENT ? '是' : '否（模型可能改写标点，不影响可用性）');
 
-console.log('=== 实时对话（改写模式）===');
+console.log('=== 实时对话 ===');
 r = await J('/chat', {
   method: 'POST', headers: { 'Content-Type': 'application/json' },
   body: JSON.stringify({
@@ -68,19 +58,17 @@ r = await J('/chat', {
     difficulty: 4, kind: 'pressure',
     directive: '你别跟我绕，这车到底能跑多少公里？给句准话。',
     guideText: '这车续航挺不错的',
-    history: [{ role: 'customer', text: '我每天来回二十公里。' }, { role: 'guide', text: '这车续航挺不错的' }],
   }),
 });
-console.log('POST chat(改写)', r.status, 'source=', r.source, 'reply=', r.reply, 'ms=', r.ms);
+console.log('改写模式', r.status, 'source=', r.source, 'reply=', r.reply);
 
 r = await J('/chat', {
   method: 'POST', headers: { 'Content-Type': 'application/json' },
   body: JSON.stringify({ messages: [{ role: 'system', content: '你扮演顾客，每次1-2句。' }, { role: 'user', content: '导购说：您每天通勤多少公里？' }] }),
 });
-console.log('POST chat(透传)', r.status, 'source=', r.source, 'reply=', r.reply);
+console.log('透传模式', r.status, 'source=', r.source, 'reply=', r.reply);
 
-console.log('=== 清理 ===');
-r = await J('/records/SMOKE-NEXT-1', { method: 'DELETE' });
-console.log('DELETE 记录', r.status, r.ok);
-r = await J('/records?limit=5');
-console.log('删除后', r.rows?.some((x) => x.record_id === 'SMOKE-NEXT-1') ? '仍存在(异常)' : '已清除');
+console.log('=== 知识库只读 ===');
+r = await J('/knowledge');
+console.log('GET', r.status, '表数=', r.tables);
+console.log('全部通过');

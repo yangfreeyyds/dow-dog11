@@ -6,6 +6,7 @@ import { useApp } from '../store';
 import { Card, PageHead, Tag } from '../components/ui';
 import { DataTable } from '../components/DataTable';
 import { RagPanel } from '../components/RagPanel';
+import { DocQaPanel } from '../components/DocQaPanel';
 
 export default function Knowledge() {
   const { tables, setTable } = useApp();
@@ -17,6 +18,7 @@ export default function Knowledge() {
     <>
       <PageHead title="知识库管理" desc="CSV 导入 / 导出 · 搜索 · 增删改 · 导入后对话模拟可立即检索到新数据" extra={<Tag tone="amber">真实资料待门店补充</Tag>} />
       <RagPanel />
+      <DocQaPanel />
       <div className="tab-bar">
         {SCHEMAS.map((s) => (
           <button key={s.id} className={`tab ${tab === s.id ? 'active' : ''}`} onClick={() => setTab(s.id)}>

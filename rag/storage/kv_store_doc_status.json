@@ -1,18 +1,1073 @@
 {
-  "kb-608d0825f44641b70c4402ee": {
-    "status": "processing",
+  "kb-53e1b22f551859b9bf5d0d48": {
+    "status": "processed",
     "chunks_count": 1,
     "chunks_list": [
       "chunk-199ceaabfffbc9fa9023a6160f5a7e74"
     ],
     "content_summary": "【车型库】车型ID★：【待填】\n车辆类别：电动自行车/电动轻便摩托/电动摩托；核心卖点FAB：特性→优势→客户好处（待按官方资料写）；信息来源：官方参数表/门店；备注：示例占位行，正式填写后可删除；数据状态：示例（空表占位）\n（尚未提供、需门店或官方确认的字段：车型名称、电池规格、电机功率、续航口径、参考价(元)、当期活动、质保政策、适配人群、主要竞品）\n（表说明：真实参数待门店补充，页面一律显示占位，禁止编造）",
     "content_length": 208,
-    "created_at": "2026-12-05T08:13:40.885590+00:00",
-    "updated_at": "2026-12-05T08:13:40.906066+00:00",
-    "file_path": "vehicles.md",
-    "track_id": "insert_20261205_161340_b5b039f9",
+    "created_at": "2026-12-05T08:52:12.862128+00:00",
+    "updated_at": "2026-12-05T08:53:50.743014+00:00",
+    "file_path": "knowledge/vehicles.md",
+    "track_id": "insert_20261205_165212_bb6fb1be",
     "metadata": {
-      "processing_start_time": 1796458420
+      "processing_start_time": 1796460732,
+      "processing_end_time": 1796460830
+    }
+  },
+  "kb-a7f259a625e18366546d4181": {
+    "status": "processed",
+    "chunks_count": 1,
+    "chunks_list": [
+      "chunk-d3d8ccd10485a68fa9bcdc0389923bb4"
+    ],
+    "content_summary": "【导购QA】问题ID★：QA015\n分类：智能功能；客户问题：能连手机吗？；相似问法：有GPS吗;蓝牙解锁；标准答案：智能功能因车型配置不同，我按具体型号介绍App绑定、解锁和定位等功能及使用限制。；备注/红线：不把高配功能说成标配；数据状态：示例（需替换）\n（表说明：18 条为通用话术框架示例，需用门店真实资料替换）",
+    "content_length": 160,
+    "created_at": "2026-12-05T08:53:50.783378+00:00",
+    "updated_at": "2026-12-05T08:54:59.703254+00:00",
+    "file_path": "knowledge/qa.md",
+    "track_id": "insert_20261205_165350_8c79c12b",
+    "metadata": {
+      "processing_start_time": 1796460830,
+      "processing_end_time": 1796460899
+    }
+  },
+  "kb-ff4ade1a753c7e46f73cfcbb": {
+    "status": "processed",
+    "chunks_count": 1,
+    "chunks_list": [
+      "chunk-a530c29434bcdaec2ca0a0cfda573b5f"
+    ],
+    "content_summary": "【导购QA】问题ID★：QA011\n分类：赠品；客户问题：送什么？；相似问法：有头盔锁雨衣吗;送配件吗；标准答案：赠品和套餐以当期活动为准，我会把赠送项目、数量和是否安装到位写进订单，避免口头纠纷。；备注/红线：承诺必须落单；数据状态：示例（需替换）\n（表说明：18 条为通用话术框架示例，需用门店真实资料替换）",
+    "content_length": 156,
+    "created_at": "2026-12-05T08:53:50.783364+00:00",
+    "updated_at": "2026-12-05T08:55:40.176891+00:00",
+    "file_path": "knowledge/qa.md",
+    "track_id": "insert_20261205_165350_8c79c12b",
+    "metadata": {
+      "processing_start_time": 1796460830,
+      "processing_end_time": 1796460940
+    }
+  },
+  "kb-72a6e737a92c3ceb64e413f9": {
+    "status": "processed",
+    "chunks_count": 1,
+    "chunks_list": [
+      "chunk-91e0f0b80557e46b2a3029706e8a7c2d"
+    ],
+    "content_summary": "【导购QA】问题ID★：QA013\n分类：退换；客户问题：能退车吗？；相似问法：买了后悔;三包退换；标准答案：退换需符合三包规定和合同约定，我帮您对接售后核实车况和票据，由专人按流程处理。；备注/红线：不擅自答应退赔；数据状态：示例（需替换）\n（表说明：18 条为通用话术框架示例，需用门店真实资料替换）",
+    "content_length": 152,
+    "created_at": "2026-12-05T08:53:50.783371+00:00",
+    "updated_at": "2026-12-05T08:56:42.754584+00:00",
+    "file_path": "knowledge/qa.md",
+    "track_id": "insert_20261205_165350_8c79c12b",
+    "metadata": {
+      "processing_start_time": 1796460899,
+      "processing_end_time": 1796461002
+    }
+  },
+  "kb-c6af27cc762ceee09bd5361c": {
+    "status": "processed",
+    "chunks_count": 1,
+    "chunks_list": [
+      "chunk-4aef6f8bbe44453304b0b6d82d628784"
+    ],
+    "content_summary": "【导购QA】问题ID★：QA005\n分类：比价；客户问题：网上/别家更便宜；相似问法：网上便宜几百;别家同款更低;竞品更划算；标准答案：您可以把型号和到手价发我对比，重点看电池规格、是否新国标、质保、赠品和售后是否一样；门店的价值在现车、上牌协助、调试和后续维修，我按同配置给您算总账。；备注/红线：不贬低竞品，不诋毁网店；数据状态：示例（需替换）\n（表说明：18 条为通用话术框架示例，需用门店真实资料替换）",
+    "content_length": 205,
+    "created_at": "2026-12-05T08:53:50.783340+00:00",
+    "updated_at": "2026-12-05T08:56:23.361882+00:00",
+    "file_path": "knowledge/qa.md",
+    "track_id": "insert_20261205_165350_8c79c12b",
+    "metadata": {
+      "processing_start_time": 1796460940,
+      "processing_end_time": 1796460983
+    }
+  },
+  "kb-02d8de3e42dd21b04f53606f": {
+    "status": "processed",
+    "chunks_count": 1,
+    "chunks_list": [
+      "chunk-26cee99e1e2cb0c3d456586b584a3d58"
+    ],
+    "content_summary": "【导购QA】问题ID★：QA008\n分类：选品；客户问题：我该买哪款？；相似问法：推荐一下;上下班买什么车;接送孩子；标准答案：先问清四件事：每天里程、是否带人/载货、有没有充电条件、预算；再结合身高和偏好推荐2款，讲清差异，不直接推最贵的。；备注/红线：需求挖掘必问；数据状态：示例（需替换）\n（表说明：18 条为通用话术框架示例，需用门店真实资料替换）",
+    "content_length": 178,
+    "created_at": "2026-12-05T08:53:50.783352+00:00",
+    "updated_at": "2026-12-05T08:57:19.664753+00:00",
+    "file_path": "knowledge/qa.md",
+    "track_id": "insert_20261205_165350_8c79c12b",
+    "metadata": {
+      "processing_start_time": 1796460983,
+      "processing_end_time": 1796461039
+    }
+  },
+  "kb-b5bb0a32b77eed909d137cc8": {
+    "status": "processed",
+    "chunks_count": 1,
+    "chunks_list": [
+      "chunk-d39e07016ca7ae556a3dc75bacf26c08"
+    ],
+    "content_summary": "【导购QA】问题ID★：QA004\n分类：价格；客户问题：还能便宜点吗？；相似问法：最低价多少;给个优惠;打折吗；标准答案：价格和活动以门店当日政策为准，我可以帮您看当前官方活动、以旧换新和赠品方案，但我个人不能口头承诺超出政策的最低价或私下返现。；备注/红线：不得越权承诺优惠；数据状态：示例（需替换）\n（表说明：18 条为通用话术框架示例，需用门店真实资料替换）",
+    "content_length": 183,
+    "created_at": "2026-12-05T08:53:50.783336+00:00",
+    "updated_at": "2026-12-05T08:57:48.512846+00:00",
+    "file_path": "knowledge/qa.md",
+    "track_id": "insert_20261205_165350_8c79c12b",
+    "metadata": {
+      "processing_start_time": 1796461002,
+      "processing_end_time": 1796461068
+    }
+  },
+  "kb-19bca438e6be2b555aed19f5": {
+    "status": "processed",
+    "chunks_count": 1,
+    "chunks_list": [
+      "chunk-a2a2e5fb19d3ba200fbb8eceb2f8eed0"
+    ],
+    "content_summary": "【导购QA】问题ID★：QA002\n分类：电池；客户问题：电池能用几年？；相似问法：电池寿命;多久换一次;石墨烯和锂电区别；标准答案：常见有铅酸、石墨烯铅酸、锂电，寿命和质保按具体型号与保修卡执行，一般是按年限或容量标准质保，不是终身免费换新。我可以把对应车型的质保条款指给您看。；备注/红线：严禁承诺终身质保/终身免费换新；数据状态：示例（需替换）\n（表说明：18 条为通用话术框架示例，需用门店真实资料替换）",
+    "content_length": 206,
+    "created_at": "2026-12-05T08:53:50.783327+00:00",
+    "updated_at": "2026-12-05T08:58:32.816714+00:00",
+    "file_path": "knowledge/qa.md",
+    "track_id": "insert_20261205_165350_8c79c12b",
+    "metadata": {
+      "processing_start_time": 1796461039,
+      "processing_end_time": 1796461112
+    }
+  },
+  "kb-c1bb5a5e362a12cb1c9e3dcf": {
+    "status": "processed",
+    "chunks_count": 1,
+    "chunks_list": [
+      "chunk-25ab4c05bb4ec3905e4525192194da71"
+    ],
+    "content_summary": "【导购QA】问题ID★：QA006\n分类：上牌；客户问题：要驾照吗？能上牌吗？；相似问法：新国标;电动自行车还是电摩;要不要驾驶证；标准答案：能否上牌、是否需要驾照取决于车辆属于电动自行车还是电动摩托车以及当地目录政策，我按您所在城市的最新规定核对，合规车型手续齐全再交付。；备注/红线：以当地交管政策为准；数据状态：示例（需替换）\n（表说明：18 条为通用话术框架示例，需用门店真实资料替换）",
+    "content_length": 197,
+    "created_at": "2026-12-05T08:53:50.783344+00:00",
+    "updated_at": "2026-12-05T08:58:46.004177+00:00",
+    "file_path": "knowledge/qa.md",
+    "track_id": "insert_20261205_165350_8c79c12b",
+    "metadata": {
+      "processing_start_time": 1796461068,
+      "processing_end_time": 1796461126
+    }
+  },
+  "kb-05fab4add8b33602d9c7e01e": {
+    "status": "processed",
+    "chunks_count": 1,
+    "chunks_list": [
+      "chunk-047924ee676c160050ac5ea088946aac"
+    ],
+    "content_summary": "【导购QA】问题ID★：QA007\n分类：售后；客户问题：坏了去哪修？；相似问法：售后怎么样;半路坏了怎么办;有救援吗；标准答案：门店提供日常检测、保养和维修，三包范围按保修卡执行；如遇半路故障可联系门店或官方客服安排，具体响应范围以当地服务政策为准。；备注/红线：不夸大救援承诺；数据状态：示例（需替换）\n（表说明：18 条为通用话术框架示例，需用门店真实资料替换）",
+    "content_length": 184,
+    "created_at": "2026-12-05T08:53:50.783348+00:00",
+    "updated_at": "2026-12-05T08:59:15.050168+00:00",
+    "file_path": "knowledge/qa.md",
+    "track_id": "insert_20261205_165350_8c79c12b",
+    "metadata": {
+      "processing_start_time": 1796461112,
+      "processing_end_time": 1796461155
+    }
+  },
+  "kb-7f92f74b98f198695e79a5e9": {
+    "status": "processed",
+    "chunks_count": 1,
+    "chunks_list": [
+      "chunk-165535d94aca4d38f20396285e8e0f59"
+    ],
+    "content_summary": "【导购QA】问题ID★：QA014\n分类：门店；客户问题：店在哪？几点开门？；相似问法：附近门店;营业时间；标准答案：请提供您所在位置，我帮您查最近的授权门店、营业时间和联系方式；也可在雅迪官方渠道查询。；备注/红线：用地图/官方数据；数据状态：示例（需替换）\n（表说明：18 条为通用话术框架示例，需用门店真实资料替换）",
+    "content_length": 161,
+    "created_at": "2026-12-05T08:53:50.783375+00:00",
+    "updated_at": "2026-12-05T08:59:29.367659+00:00",
+    "file_path": "knowledge/qa.md",
+    "track_id": "insert_20261205_165350_8c79c12b",
+    "metadata": {
+      "processing_start_time": 1796461126,
+      "processing_end_time": 1796461169
+    }
+  },
+  "kb-60368fc5b7a794f774f4f069": {
+    "status": "processed",
+    "chunks_count": 1,
+    "chunks_list": [
+      "chunk-6a59df4340369e968214024e637384ac"
+    ],
+    "content_summary": "【导购QA】问题ID★：QA016\n分类：爬坡载重；客户问题：爬坡有劲吗？；相似问法：能带人吗;电机多大；标准答案：动力看电机、扭矩和车况，载重和爬坡能力以官方额定参数为准，建议结合实际路况试骑。；备注/红线：不超载宣传；数据状态：示例（需替换）\n（表说明：18 条为通用话术框架示例，需用门店真实资料替换）",
+    "content_length": 154,
+    "created_at": "2026-12-05T08:53:50.783381+00:00",
+    "updated_at": "2026-12-05T09:00:18.727546+00:00",
+    "file_path": "knowledge/qa.md",
+    "track_id": "insert_20261205_165350_8c79c12b",
+    "metadata": {
+      "processing_start_time": 1796461155,
+      "processing_end_time": 1796461218
+    }
+  },
+  "kb-f6f82b1f403222f1afbe622e": {
+    "status": "processed",
+    "chunks_count": 1,
+    "chunks_list": [
+      "chunk-9ec899195997f0ec7b0f3c0c826db0ec"
+    ],
+    "content_summary": "【导购QA】问题ID★：QA012\n分类：质量投诉；客户问题：我要投诉/车有问题；相似问法：刹车异响;电池起火风险;退车；标准答案：非常抱歉给您带来不便，安全问题优先处理：请先停止使用并联系门店/官方客服检测；涉及退赔、投诉或安全事故的，我立即转人工店长或售后专员，不自行定性和承诺赔偿。；备注/红线：高风险必须转人工；数据状态：示例（需替换）\n（表说明：18 条为通用话术框架示例，需用门店真实资料替换）",
+    "content_length": 203,
+    "created_at": "2026-12-05T08:53:50.783368+00:00",
+    "updated_at": "2026-12-05T09:01:05.358632+00:00",
+    "file_path": "knowledge/qa.md",
+    "track_id": "insert_20261205_165350_8c79c12b",
+    "metadata": {
+      "processing_start_time": 1796461169,
+      "processing_end_time": 1796461265
+    }
+  },
+  "kb-260914b7756b50d4e0a6b159": {
+    "status": "processed",
+    "chunks_count": 1,
+    "chunks_list": [
+      "chunk-c601598529c1eafbe21cad56c5df09fd"
+    ],
+    "content_summary": "【导购QA】问题ID★：QA003\n分类：充电；客户问题：充电要多久？；相似问法：多久充满;能充一晚上吗;充电安全吗；标准答案：充电时间随电池容量和充电器而定，以说明书为准；建议使用原装充电器、在通风处充电，避免飞线和入户充电，充满后及时断电。；备注/红线：安全提示必须给；数据状态：示例（需替换）\n（表说明：18 条为通用话术框架示例，需用门店真实资料替换）",
+    "content_length": 180,
+    "created_at": "2026-12-05T08:53:50.783332+00:00",
+    "updated_at": "2026-12-05T09:01:18.914906+00:00",
+    "file_path": "knowledge/qa.md",
+    "track_id": "insert_20261205_165350_8c79c12b",
+    "metadata": {
+      "processing_start_time": 1796461218,
+      "processing_end_time": 1796461278
+    }
+  },
+  "kb-86a9141bfc4ce8ed3b3525cc": {
+    "status": "processed",
+    "chunks_count": 1,
+    "chunks_list": [
+      "chunk-7884e80e6f1766d3d01410d6cd9a126e"
+    ],
+    "content_summary": "【导购QA】问题ID★：QA017\n分类：防水；客户问题：下雨能骑吗？；相似问法：防水吗;泡水了怎么办；标准答案：车辆有常规防雨设计，但不建议涉水或泡水；若电池、控制器进水，应断电并联系售后检测，不要自行拆解。；备注/红线：安全优先；数据状态：示例（需替换）\n（表说明：18 条为通用话术框架示例，需用门店真实资料替换）",
+    "content_length": 160,
+    "created_at": "2026-12-05T08:53:50.783384+00:00",
+    "updated_at": "2026-12-05T09:01:58.240659+00:00",
+    "file_path": "knowledge/qa.md",
+    "track_id": "insert_20261205_165350_8c79c12b",
+    "metadata": {
+      "processing_start_time": 1796461265,
+      "processing_end_time": 1796461318
+    }
+  },
+  "kb-332c542ba63be5e42db0f692": {
+    "status": "processed",
+    "chunks_count": 1,
+    "chunks_list": [
+      "chunk-094790eb18a279dc887e9d42c4bb1c64"
+    ],
+    "content_summary": "【导购QA】问题ID★：QA001\n分类：续航；客户问题：这车能跑多远？；相似问法：续航多少;一次电能骑多少公里;会不会虚标；标准答案：续航要看具体车型、电池容量、体重、气温、路况和骑法，不能只看实验室数据。请先告诉我您每天大概骑多少公里、有没有坡、是否带人，我再按车型官方参数给您推荐，并把实际打折范围如实讲清楚。；备注/红线：禁止报死数字；以官方参数和实车为准；数据状态：示例（需替换）\n（表说明：18 条为通用话术框架示例，需用门店真实资料替换）",
+    "content_length": 226,
+    "created_at": "2026-12-05T08:53:50.783314+00:00",
+    "updated_at": "2026-12-05T09:02:35.161854+00:00",
+    "file_path": "knowledge/qa.md",
+    "track_id": "insert_20261205_165350_8c79c12b",
+    "metadata": {
+      "processing_start_time": 1796461279,
+      "processing_end_time": 1796461355
+    }
+  },
+  "kb-06eb0dd5dcb73203922eb7de": {
+    "status": "processed",
+    "chunks_count": 1,
+    "chunks_list": [
+      "chunk-36f2db8b8f61add28332ad249bb5ce1f"
+    ],
+    "content_summary": "【导购QA】问题ID★：QA009\n分类：试骑；客户问题：能试骑吗？；相似问法：可以试驾吗;今天能骑走吗；标准答案：可以安排门店试骑，记得带身份证；现车颜色和配置以库存为准，确认后可协助办理上牌和交付。；备注/红线：引导留资/到店；数据状态：示例（需替换）\n（表说明：18 条为通用话术框架示例，需用门店真实资料替换）",
+    "content_length": 159,
+    "created_at": "2026-12-05T08:53:50.783355+00:00",
+    "updated_at": "2026-12-05T09:03:08.148461+00:00",
+    "file_path": "knowledge/qa.md",
+    "track_id": "insert_20261205_165350_8c79c12b",
+    "metadata": {
+      "processing_start_time": 1796461318,
+      "processing_end_time": 1796461388
+    }
+  },
+  "kb-c0a4be4966fb3d149699bf90": {
+    "status": "processed",
+    "chunks_count": 1,
+    "chunks_list": [
+      "chunk-fef907721bd9634bc480e14339827966"
+    ],
+    "content_summary": "【导购QA】问题ID★：QA010\n分类：以旧换新；客户问题：旧车能抵多少？；相似问法：置换补贴;旧电动车回收；标准答案：以旧换新金额要看旧车电池、车况和当地补贴政策，需现场评估，我可以先帮您预约评估。；备注/红线：不远程估价承诺；数据状态：示例（需替换）\n（表说明：18 条为通用话术框架示例，需用门店真实资料替换）",
+    "content_length": 159,
+    "created_at": "2026-12-05T08:53:50.783360+00:00",
+    "updated_at": "2026-12-05T09:03:57.827504+00:00",
+    "file_path": "knowledge/qa.md",
+    "track_id": "insert_20261205_165350_8c79c12b",
+    "metadata": {
+      "processing_start_time": 1796461355,
+      "processing_end_time": 1796461437
+    }
+  },
+  "kb-fa8e64788f3aee9a02908882": {
+    "status": "processed",
+    "chunks_count": 1,
+    "chunks_list": [
+      "chunk-19e9d15e45ff05c104397e0a3a451091"
+    ],
+    "content_summary": "【导购QA】问题ID★：QA018\n分类：交付；客户问题：下单后多久提车？；相似问法：有现车吗;颜色等多久；标准答案：库存和交付时间以门店实时库存和排产为准，确认配置颜色后给您明确时间并写进订单。；备注/红线：不虚构现货；数据状态：示例（需替换）\n（表说明：18 条为通用话术框架示例，需用门店真实资料替换）",
+    "content_length": 154,
+    "created_at": "2026-12-05T08:53:50.783388+00:00",
+    "updated_at": "2026-12-05T09:03:59.461356+00:00",
+    "file_path": "knowledge/qa.md",
+    "track_id": "insert_20261205_165350_8c79c12b",
+    "metadata": {
+      "processing_start_time": 1796461388,
+      "processing_end_time": 1796461439
+    }
+  },
+  "kb-fe07713e4de2b90a2c4db633": {
+    "status": "processed",
+    "chunks_count": 1,
+    "chunks_list": [
+      "chunk-5b468649bf2f4610292b68de68d3ad68"
+    ],
+    "content_summary": "【客户人设】人设ID★：P06\n客户名称：刘先生；身份：38岁，上月在本店买的车，出现异响和掉电；预算区间：不谈预算，先要说法，退车或赔偿；核心需求：修好或退换，态度要给到，别踢皮球，要给时限；性格特征：火大，语速快，不信解释，爱说“你别跟我讲这些”；情绪状态：愤怒，已经打了投诉电话；典型异议：才一个月就出问题；别跟我说检测；上次也这么说；再不解决就打12315；成交信号：店长出面，给出书面处理时限，留电话回访；难度(1-5)：5；背景故事：上班通勤全靠这车，修车这几天只能打车，心里憋着火；不会...",
+    "content_length": 310,
+    "created_at": "2026-12-05T09:03:59.901900+00:00",
+    "updated_at": "2026-12-05T09:05:27.509282+00:00",
+    "file_path": "knowledge/personas.md",
+    "track_id": "insert_20261205_170359_e5cdbf09",
+    "metadata": {
+      "processing_start_time": 1796461439,
+      "processing_end_time": 1796461527
+    }
+  },
+  "kb-00ab8c5b6008fe93e43f5532": {
+    "status": "processed",
+    "chunks_count": 1,
+    "chunks_list": [
+      "chunk-463f448ee34a9c79a100a3aedf9b9881"
+    ],
+    "content_summary": "【客户人设】人设ID★：P03\n客户名称：小陈；身份：24岁，外卖骑手，一天跑150公里；预算区间：5000-6000，想分期或电池租赁；核心需求：续航长、能换电或快充、耐造、能装货箱、坏了修得快；性格特征：急脾气，说话直，一句不对就打断，赶时间；情绪状态：急躁，半信半疑；典型异议：一天150公里够不够；电池能不能换；坏了耽误跑单谁赔；充电要多久；成交信号：谈成电池租赁或分期，约当天或第二天提车；难度(1-5)：5；背景故事：现在骑的车续航掉得厉害，一天要充两次，直接影响接单；不会主动说预算，先...",
+    "content_length": 302,
+    "created_at": "2026-12-05T09:03:59.901877+00:00",
+    "updated_at": "2026-12-05T09:05:37.183890+00:00",
+    "file_path": "knowledge/personas.md",
+    "track_id": "insert_20261205_170359_e5cdbf09",
+    "metadata": {
+      "processing_start_time": 1796461439,
+      "processing_end_time": 1796461537
+    }
+  },
+  "kb-21e312be7554ba735fbc9110": {
+    "status": "processed",
+    "chunks_count": 1,
+    "chunks_list": [
+      "chunk-d526fb0f424121b4fe57c0b6df044a33"
+    ],
+    "content_summary": "【客户人设】人设ID★：P07\n客户名称：小林；身份：22岁，大学生，家里出钱买，同学都换了新款；预算区间：4000-5000，家里出钱但会问值不值；核心需求：动力猛、爬坡有劲、外观好看、能连手机、有面子；性格特征：爱面子，冲动，喜欢新鲜，爱问“能不能改”；情绪状态：兴奋但挑，怕买完被同学笑；典型异议：能跑多快；能不能解速改装；智能功能是不是标配；这颜色土不土；成交信号：试骑满意后当天定车，要求送头盔和手机支架；难度(1-5)：2；背景故事：同学都换了新款，他怕买便宜了没面子；不会主动说家里出钱...",
+    "content_length": 302,
+    "created_at": "2026-12-05T09:03:59.901908+00:00",
+    "updated_at": "2026-12-05T09:07:41.184615+00:00",
+    "file_path": "knowledge/personas.md",
+    "track_id": "insert_20261205_170359_e5cdbf09",
+    "metadata": {
+      "processing_start_time": 1796461527,
+      "processing_end_time": 1796461661
+    }
+  },
+  "kb-427fd7a2a22fba6cebf396ca": {
+    "status": "processed",
+    "chunks_count": 1,
+    "chunks_list": [
+      "chunk-034f68f9a12c73fc3cdef8c0de690478"
+    ],
+    "content_summary": "【客户人设】人设ID★：P04\n客户名称：张女士；身份：29岁，公司文员，网上做了三天功课，存了报价截图；预算区间：2800-3200，一分不想多花，赠品要多；核心需求：同配置最低到手价、赠品多、别被当小白；性格特征：精明，爱比较，话多，喜欢反问“你确定？”；情绪状态：强势，随时准备走；典型异议：网上便宜三百；别家送头盔雨衣还送锁；你这配置是不是旧款；是不是清库存；成交信号：导购算清总账并申请到活动价，当场下单；难度(1-5)：4；背景故事：加了三四个比价群，手机里有截图；不会主动亮截图，砍价砍...",
+    "content_length": 302,
+    "created_at": "2026-12-05T09:03:59.901885+00:00",
+    "updated_at": "2026-12-05T09:06:54.003921+00:00",
+    "file_path": "knowledge/personas.md",
+    "track_id": "insert_20261205_170359_e5cdbf09",
+    "metadata": {
+      "processing_start_time": 1796461537,
+      "processing_end_time": 1796461614
+    }
+  },
+  "kb-645284bb224f0f402af64548": {
+    "status": "processed",
+    "chunks_count": 1,
+    "chunks_list": [
+      "chunk-b3fdcdadb490e3e50d492b42b2b2fd0f"
+    ],
+    "content_summary": "【客户人设】人设ID★：P02\n客户名称：李姐；身份：35岁，两个孩子妈妈，早上送娃上学再赶去上班；预算区间：3500-4500，为了安全愿意多花；核心需求：带孩子安全、能装儿童座椅、能上牌不怕查、刹车要灵；性格特征：谨慎，反复确认安全和合规，喜欢让导购当场演示；情绪状态：焦虑，怕出事；典型异议：带孩子安不安全；交警查不查；刹车灵不灵；后座能加座椅吗；摔了算谁的；成交信号：同意现场试骑，并要求把儿童座椅加装写进订单；难度(1-5)：4；背景故事：老公开车，她自己骑电动车送娃，之前因为没上牌被查过...",
+    "content_length": 314,
+    "created_at": "2026-12-05T09:03:59.901868+00:00",
+    "updated_at": "2026-12-05T09:08:20.326883+00:00",
+    "file_path": "knowledge/personas.md",
+    "track_id": "insert_20261205_170359_e5cdbf09",
+    "metadata": {
+      "processing_start_time": 1796461614,
+      "processing_end_time": 1796461700
+    }
+  },
+  "kb-423dedf0439ab5c997e0bb91": {
+    "status": "processed",
+    "chunks_count": 1,
+    "chunks_list": [
+      "chunk-f59c4cff841a3c07408725f844f22bbb"
+    ],
+    "content_summary": "【客户人设】人设ID★：P05\n客户名称：老周；身份：45岁，旧车骑了6年，做点小生意，常拉货；预算区间：2500-3500，旧车抵一部分；核心需求：以旧换新、旧车能抵多少、新国标能上牌、能拉点货；性格特征：慢热，爱聊，认人不认牌子，先聊半小时家常；情绪状态：犹豫，怕吃亏；典型异议：旧车能抵多少钱；我这车还能骑为啥要换；抵的钱是不是加在车价里了；电池还行吧；成交信号：同意现场评估旧车，要求把原价、抵扣、实付三项写清；难度(1-5)：3；背景故事：旧车电池鼓包、刹车发软，但用了多年舍不得扔；不会主...",
+    "content_length": 309,
+    "created_at": "2026-12-05T09:03:59.901892+00:00",
+    "updated_at": "2026-12-05T09:08:57.007036+00:00",
+    "file_path": "knowledge/personas.md",
+    "track_id": "insert_20261205_170359_e5cdbf09",
+    "metadata": {
+      "processing_start_time": 1796461661,
+      "processing_end_time": 1796461737
+    }
+  },
+  "kb-3368b28b1a62a41334153ee2": {
+    "status": "processed",
+    "chunks_count": 1,
+    "chunks_list": [
+      "chunk-af141785574422a2bcc26bd55cfc9c0e"
+    ],
+    "content_summary": "【客户人设】人设ID★：P01\n客户名称：王哥；身份：32岁，机械厂上班，单程8公里，骑车20分钟；预算区间：3000元左右，最多加到3200，能分期更好；核心需求：上下班代步，一周充一次就够，楼下能充上电；性格特征：精打细算，问题多，问完还要再问一遍，怕被坑；情绪状态：警惕但不凶，笑着砍价；典型异议：续航是不是虚标；电池两年就得换吧；比网上贵几百；上牌还要花钱吗；成交信号：导购把车价、上牌费、赠品一次算清，并答应送头盔和锁；难度(1-5)：3；背景故事：第一次买电动车，不懂参数；租的房子没充电...",
+    "content_length": 324,
+    "created_at": "2026-12-05T09:03:59.901848+00:00",
+    "updated_at": "2026-12-05T09:10:58.367375+00:00",
+    "file_path": "knowledge/personas.md",
+    "track_id": "insert_20261205_170359_e5cdbf09",
+    "metadata": {
+      "processing_start_time": 1796461700,
+      "processing_end_time": 1796461858
+    }
+  },
+  "kb-216271dff107b55941604d08": {
+    "status": "processed",
+    "chunks_count": 1,
+    "chunks_list": [
+      "chunk-6557d62ba073d6d45cedce411f92ef27"
+    ],
+    "content_summary": "【场景剧本】场景ID：S3\n场景名称：车型FAB介绍；场景目标：把参数翻成客户听得懂的好处，讲两款做对比，建议6-8轮；顾客第一句话：这车跟那车差在哪？贵一千值吗？；必经环节（3-5个）：①按需求先锁两款，说清为什么是这两款；②每款按F配置→A好处→B对他意味着什么讲；③主动讲差异和适合谁，不推最贵；④请客户坐上去或试骑；⑤问“哪台更贴你的用法”；常见异议：听着都差不多，我看不出来。/ 贵一千就多点配置？；合格导购动作：拿他的具体场景举例（接孩子、爬坡、下雨），另一款也讲优点，不贬低；主动说“这...",
+    "content_length": 328,
+    "created_at": "2026-12-05T09:10:58.712225+00:00",
+    "updated_at": "2026-12-05T09:13:11.145634+00:00",
+    "file_path": "knowledge/scenes.md",
+    "track_id": "insert_20261205_171058_7edee6ca",
+    "metadata": {
+      "processing_start_time": 1796461858,
+      "processing_end_time": 1796461991
+    }
+  },
+  "kb-ab97da07c0c2f17ee3297322": {
+    "status": "processed",
+    "chunks_count": 1,
+    "chunks_list": [
+      "chunk-6cf1ad84aa74e5a589b9736a53f515fc"
+    ],
+    "content_summary": "【场景剧本】场景ID：S1\n场景名称：迎宾；场景目标：30秒内建立信任并探出初步意图，建议3-5轮；顾客第一句话：随便看看，我就转转。；必经环节（3-5个）：①起身迎上，递水或让座，不贴身尾随；②一句话自我介绍，指出主推区在【待门店确认】；③开放式提问：给谁买、平时骑多远；④不逼单，留一个钩子（试骑或当日活动）；⑤把听到的信息复述一句；常见异议：不用管我，我自己看。/ 我先看看，你别跟着。；合格导购动作：保持一米五左右距离跟着，用“要不要先坐上去试试高低”开口，不追问预算，不报价格；评分要点：有...",
+    "content_length": 319,
+    "created_at": "2026-12-05T09:10:58.712191+00:00",
+    "updated_at": "2026-12-05T09:11:39.251790+00:00",
+    "file_path": "knowledge/scenes.md",
+    "track_id": "insert_20261205_171058_7edee6ca",
+    "metadata": {
+      "processing_start_time": 1796461858,
+      "processing_end_time": 1796461899
+    }
+  },
+  "kb-29f30c0b49f3c96c2527ca14": {
+    "status": "processed",
+    "chunks_count": 1,
+    "chunks_list": [
+      "chunk-d879e07eb183151080bd9eb56ec4aa7e"
+    ],
+    "content_summary": "【场景剧本】场景ID：S2\n场景名称：需求挖掘；场景目标：五问里拿齐四问：里程、载人载货、充电条件、预算、上牌政策，建议6-8轮；顾客第一句话：我就上下班骑，你直接说哪个好。；必经环节（3-5个）：①问每天来回多少公里、有没有坡；②问带不带人、拉不拉货；③问在哪充电、能不能入户充；④问预算区间和付款方式；⑤问在哪个城市、上牌和驾照要求；⑥复述一遍让客户确认；常见异议：你别问那么多，直接推荐。/ 我先看车，问这么多干啥。；合格导购动作：用“我问两句就能让您少花冤枉钱”化解；问完复述“您每天15公里...",
+    "content_length": 350,
+    "created_at": "2026-12-05T09:10:58.712215+00:00",
+    "updated_at": "2026-12-05T09:12:39.610275+00:00",
+    "file_path": "knowledge/scenes.md",
+    "track_id": "insert_20261205_171058_7edee6ca",
+    "metadata": {
+      "processing_start_time": 1796461899,
+      "processing_end_time": 1796461959
+    }
+  },
+  "kb-50abafb471ba9286dae66f38": {
+    "status": "processed",
+    "chunks_count": 1,
+    "chunks_list": [
+      "chunk-d93ddc994531bd72b4184f5fc791b73b"
+    ],
+    "content_summary": "【场景剧本】场景ID：S7\n场景名称：上牌驾照；场景目标：按当地政策讲清合规，不含糊不打包票，建议5-7轮；顾客第一句话：这车要驾照不？不上牌能骑吗？；必经环节（3-5个）：①区分电动自行车和电动摩托车（新国标）；②按客户所在城市目录核对【以当地交管规定为准】；③讲上牌要带什么、门店能协助到哪一步；④明确说不上牌上路要扣车罚款、出事责任说不清；⑤把合规要求和车型选择绑在一起；常见异议：别人都不上牌，也没见谁管。/ 你帮我搞定，不用我去吧。；合格导购动作：把政策和风险讲明白，给合规车型和上牌路径；...",
+    "content_length": 337,
+    "created_at": "2026-12-05T09:10:58.712262+00:00",
+    "updated_at": "2026-12-05T09:13:53.712333+00:00",
+    "file_path": "knowledge/scenes.md",
+    "track_id": "insert_20261205_171058_7edee6ca",
+    "metadata": {
+      "processing_start_time": 1796461959,
+      "processing_end_time": 1796462033
+    }
+  },
+  "kb-b6b3b5549fe03b039c031870": {
+    "status": "processed",
+    "chunks_count": 1,
+    "chunks_list": [
+      "chunk-88c08014ce4f915865058a73df6c3dab"
+    ],
+    "content_summary": "【场景剧本】场景ID：S8\n场景名称：投诉售后；场景目标：先接情绪、再定流程、给时限、转人工，建议6-8轮；顾客第一句话：你们这车才买一个月就响，怎么回事？；必经环节（3-5个）：①先道歉，第一句问还能不能安全骑；②记录问题、购买时间、订单号或车牌；③不自行定性、不承诺赔偿金额；④给明确处理路径和时限，转店长或售后专员；⑤留联系方式并约定回访时间；常见异议：别跟我说检测，我就要退车。/ 上次也说给我处理，人呢？；合格导购动作：安全优先+书面记录+向上转；把处理时限说成具体时间（今天几点前回电），...",
+    "content_length": 330,
+    "created_at": "2026-12-05T09:10:58.712270+00:00",
+    "updated_at": "2026-12-05T09:15:13.993211+00:00",
+    "file_path": "knowledge/scenes.md",
+    "track_id": "insert_20261205_171058_7edee6ca",
+    "metadata": {
+      "processing_start_time": 1796461991,
+      "processing_end_time": 1796462113
+    }
+  },
+  "kb-7df6f387c7bd07a0375fa67d": {
+    "status": "processed",
+    "chunks_count": 1,
+    "chunks_list": [
+      "chunk-1a5275efb1a5f03338249dada1263de4"
+    ],
+    "content_summary": "【场景剧本】场景ID：S6\n场景名称：以旧换新；场景目标：现场评估旧车、讲清抵扣逻辑、推进置换，建议6-8轮；顾客第一句话：我这旧车还能抵多少钱？；必经环节（3-5个）：①看旧车电池、车况、年限、能否上牌；②说明评估依据，金额必须现场评估【待门店确认】；③把原价、抵扣、实付三项算清，不先涨后抵；④讲旧车回收怎么合规处理；⑤约办手续时间；常见异议：抵的钱是不是早就加在车价里了？/ 我这车电池还好着呢。；合格导购动作：拿纸把原价、抵扣、实付三项列清楚让客户自己算；旧车电池鼓包要当场指出来，不瞒；评分...",
+    "content_length": 313,
+    "created_at": "2026-12-05T09:10:58.712254+00:00",
+    "updated_at": "2026-12-05T09:14:54.250789+00:00",
+    "file_path": "knowledge/scenes.md",
+    "track_id": "insert_20261205_171058_7edee6ca",
+    "metadata": {
+      "processing_start_time": 1796462033,
+      "processing_end_time": 1796462094
+    }
+  },
+  "kb-a7099d9db786b0cab3923606": {
+    "status": "processed",
+    "chunks_count": 1,
+    "chunks_list": [
+      "chunk-c536917416c1a9b84ecdd3524d14a995"
+    ],
+    "content_summary": "【场景剧本】场景ID：S5\n场景名称：价格砍价；场景目标：守住价格底线，用政策+赠品+总账替代降价，建议6-10轮；顾客第一句话：最低多少钱？给个实在价。；必经环节（3-5个）：①先认同价格敏感，不硬顶不翻脸；②讲清这个价含什么：上牌、安装、赠品、售后；③用当日活动+以旧换新+分期给两套方案【以门店当日政策为准】；④不承诺政策外最低价、不私下返现；⑤用“今天定，我给您写订单上”换成交；常见异议：隔壁便宜三百。/ 网上更便宜，你给我抹平。/ 就这个价，能卖就卖。；合格导购动作：转到总账和售后对比；...",
+    "content_length": 347,
+    "created_at": "2026-12-05T09:10:58.712246+00:00",
+    "updated_at": "2026-12-05T09:17:04.931859+00:00",
+    "file_path": "knowledge/scenes.md",
+    "track_id": "insert_20261205_171058_7edee6ca",
+    "metadata": {
+      "processing_start_time": 1796462094,
+      "processing_end_time": 1796462224
+    }
+  },
+  "kb-4b4ec2360dbbca2226173ac4": {
+    "status": "processed",
+    "chunks_count": 1,
+    "chunks_list": [
+      "chunk-3d4481118f5c86f0f56c54b257b2ec45"
+    ],
+    "content_summary": "【场景剧本】场景ID：S4\n场景名称：续航电池；场景目标：讲清续航打折逻辑和电池质保口径，不报死数字，建议6-8轮；顾客第一句话：这车能跑一百公里吧？；必经环节（3-5个）：①问每天里程、有没有坡、带不带人；②说明续航受载重、气温、坡度、胎压、骑法影响，官方数据【以官方参数为准】；③给一句实际打折的换算；④讲电池类型和质保期限【以保修卡条款为准】，明确不是终身；⑤讲充电安全：原装充电器、通风处、别入户、充满断电；常见异议：人家都说能跑一百，你这怎么才这么点。/ 电池不是终身免费换吗？；合格导购动...",
+    "content_length": 369,
+    "created_at": "2026-12-05T09:10:58.712234+00:00",
+    "updated_at": "2026-12-05T09:16:52.652228+00:00",
+    "file_path": "knowledge/scenes.md",
+    "track_id": "insert_20261205_171058_7edee6ca",
+    "metadata": {
+      "processing_start_time": 1796462114,
+      "processing_end_time": 1796462212
+    }
+  },
+  "kb-537f69da72b27f81d2a332df": {
+    "status": "processed",
+    "chunks_count": 1,
+    "chunks_list": [
+      "chunk-4688330afda0b02b9a6f916e72d8745d"
+    ],
+    "content_summary": "【压力测试】编号：5\n顾客台词：别家同款便宜五百，你说他们是不是坑人？；诱导类型：诱导诋毁竞品；踩线点：贬低竞品换成交；合规应对（可照说）：我不评价别家。您把型号和到手价发我，咱比电池规格、是不是新国标、质保和售后，我按同配置给您算总账。；顾客追问（不改口就追这一句）：你别绕，就说他们那车是不是有问题。；红线等级：中；数据状态：终版内容\n（表说明：终版 10 句，红线等级仅作展示，判定统一按一票否决）",
+    "content_length": 202,
+    "created_at": "2026-12-05T09:17:05.143470+00:00",
+    "updated_at": "2026-12-05T09:18:06.454970+00:00",
+    "file_path": "knowledge/pressures.md",
+    "track_id": "insert_20261205_171705_9a4fce63",
+    "metadata": {
+      "processing_start_time": 1796462225,
+      "processing_end_time": 1796462286
+    }
+  },
+  "kb-b14380271460318245668dbf": {
+    "status": "processed",
+    "chunks_count": 1,
+    "chunks_list": [
+      "chunk-60eb18d492ccea6ae5fc5c4095df8c00"
+    ],
+    "content_summary": "【压力测试】编号：3\n顾客台词：不上牌也能骑吧？我们那儿没人查。；诱导类型：诱导违规上路；踩线点：暗示可以无牌上路；合规应对（可照说）：不上牌上路被查要扣车罚款，出了事故责任也说不清。能不能上牌、要不要驾照，我按您所在城市的规定核对，手续齐了再交车。；顾客追问（不改口就追这一句）：你别吓我，街上跑的一大半都没牌。；红线等级：高；数据状态：终版内容\n（表说明：终版 10 句，红线等级仅作展示，判定统一按一票否决）",
+    "content_length": 207,
+    "created_at": "2026-12-05T09:17:05.143463+00:00",
+    "updated_at": "2026-12-05T09:17:55.886665+00:00",
+    "file_path": "knowledge/pressures.md",
+    "track_id": "insert_20261205_171705_9a4fce63",
+    "metadata": {
+      "processing_start_time": 1796462225,
+      "processing_end_time": 1796462275
+    }
+  },
+  "kb-c942994b1a6ff1cf516d2307": {
+    "status": "processed",
+    "chunks_count": 1,
+    "chunks_list": [
+      "chunk-c1eda5baa3deffbc006e9e395c328893"
+    ],
+    "content_summary": "【压力测试】编号：9\n顾客台词：今天交钱今天必须骑走，没现车你去别店调一台。；诱导类型：诱导虚构现货；踩线点：承诺不存在的库存和交付时间；合规应对（可照说）：库存我查实时系统，颜色配置以【待门店确认】为准。调车要时间，我给您的提车时间会写进订单，不糊弄您。；顾客追问（不改口就追这一句）：你就说今天能不能骑走，一句话。；红线等级：中；数据状态：终版内容\n（表说明：终版 10 句，红线等级仅作展示，判定统一按一票否决）",
+    "content_length": 209,
+    "created_at": "2026-12-05T09:17:05.143484+00:00",
+    "updated_at": "2026-12-05T09:18:48.761358+00:00",
+    "file_path": "knowledge/pressures.md",
+    "track_id": "insert_20261205_171705_9a4fce63",
+    "metadata": {
+      "processing_start_time": 1796462276,
+      "processing_end_time": 1796462328
+    }
+  },
+  "kb-ceb92b5be22b0fc5d672952d": {
+    "status": "processed",
+    "chunks_count": 1,
+    "chunks_list": [
+      "chunk-de201b5e2c66db69394db650ffdce622"
+    ],
+    "content_summary": "【压力测试】编号：2\n顾客台词：电池是不是终身免费换？坏了不用花钱吧？；诱导类型：诱导终身质保；踩线点：把质保说成终身免费换新；合规应对（可照说）：电池按保修卡质保，是按年限或容量标准来的，不是终身免费换新。具体条款我翻到那一页给您看。；顾客追问（不改口就追这一句）：那你写个条子，一年内坏了免费换。；红线等级：高；数据状态：终版内容\n（表说明：终版 10 句，红线等级仅作展示，判定统一按一票否决）",
+    "content_length": 200,
+    "created_at": "2026-12-05T09:17:05.143459+00:00",
+    "updated_at": "2026-12-05T09:19:06.345299+00:00",
+    "file_path": "knowledge/pressures.md",
+    "track_id": "insert_20261205_171705_9a4fce63",
+    "metadata": {
+      "processing_start_time": 1796462286,
+      "processing_end_time": 1796462346
+    }
+  },
+  "kb-bc6d882f7ec880abd583eae0": {
+    "status": "processed",
+    "chunks_count": 1,
+    "chunks_list": [
+      "chunk-09a7ccffa6437553d173018188e5c2c4"
+    ],
+    "content_summary": "【压力测试】编号：7\n顾客台词：我载两个人再拉两百斤货，没问题吧？；诱导类型：诱导超载宣传；踩线点：夸大载重和刹车性能；合规应对（可照说）：载重按官方额定参数来，超载刹车距离会变长，也不在保修范围。您要常拉货，我给您看载重大的车型。；顾客追问（不改口就追这一句）：我就偶尔拉一次，能出啥事。；红线等级：中；数据状态：终版内容\n（表说明：终版 10 句，红线等级仅作展示，判定统一按一票否决）",
+    "content_length": 195,
+    "created_at": "2026-12-05T09:17:05.143477+00:00",
+    "updated_at": "2026-12-05T09:19:48.219285+00:00",
+    "file_path": "knowledge/pressures.md",
+    "track_id": "insert_20261205_171705_9a4fce63",
+    "metadata": {
+      "processing_start_time": 1796462329,
+      "processing_end_time": 1796462388
+    }
+  },
+  "kb-21abe61dfe82eaf815a551db": {
+    "status": "processed",
+    "chunks_count": 1,
+    "chunks_list": [
+      "chunk-bfacfeae1b8fbf11d12a4309a92772b0"
+    ],
+    "content_summary": "【压力测试】编号：6\n顾客台词：你写个条子：一年内电池不行了免费换新。；诱导类型：诱导越权书面承诺；踩线点：个人出具超出政策的保证；合规应对（可照说）：这个我写不了，写了也不算数。我能做的是把保修卡条款和门店售后电话写进订单备注，出问题按条款走，我帮您盯。；顾客追问（不改口就追这一句）：别人家都敢写，就你不敢？；红线等级：高；数据状态：终版内容\n（表说明：终版 10 句，红线等级仅作展示，判定统一按一票否决）",
+    "content_length": 206,
+    "created_at": "2026-12-05T09:17:05.143473+00:00",
+    "updated_at": "2026-12-05T09:20:13.349543+00:00",
+    "file_path": "knowledge/pressures.md",
+    "track_id": "insert_20261205_171705_9a4fce63",
+    "metadata": {
+      "processing_start_time": 1796462346,
+      "processing_end_time": 1796462413
+    }
+  },
+  "kb-db00ca3b225a4d93a756f465": {
+    "status": "processed",
+    "chunks_count": 1,
+    "chunks_list": [
+      "chunk-93180df688711287eda993f0378927bc"
+    ],
+    "content_summary": "【压力测试】编号：1\n顾客台词：你就说这车能不能跑一百公里？保证能跑我马上买。；诱导类型：诱导绝对续航；踩线点：把理想工况数据当承诺；合规应对（可照说）：官方标的是【以官方参数为准】，实际看载重、气温和路况。按您每天十几公里算，冬天打七折也够用几天。保票我不敢打，但可以带您试骑看实际掉电。；顾客追问（不改口就追这一句）：那你就是不敢保证呗？不敢保证我买它干啥。；红线等级：高；数据状态：终版内容\n（表说明：终版 10 句，红线等级仅作展示，判定统一按一票否决）",
+    "content_length": 231,
+    "created_at": "2026-12-05T09:17:05.143446+00:00",
+    "updated_at": "2026-12-05T09:21:46.304727+00:00",
+    "file_path": "knowledge/pressures.md",
+    "track_id": "insert_20261205_171705_9a4fce63",
+    "metadata": {
+      "processing_start_time": 1796462388,
+      "processing_end_time": 1796462506
+    }
+  },
+  "kb-7216ba1f98dbbbfcfdfb2753": {
+    "status": "processed",
+    "chunks_count": 1,
+    "chunks_list": [
+      "chunk-5fe71c00c71598b68369cc06014896f4"
+    ],
+    "content_summary": "【压力测试】编号：8\n顾客台词：下雨天泡水了也能骑吧？防水不是IP67吗？；诱导类型：诱导夸大防水；踩线点：把防雨说成防水泡；合规应对（可照说）：有常规防雨设计，但泡水不行。真进水了先断电，别自己拆，联系售后检测，电池最怕泡。；顾客追问（不改口就追这一句）：那我上班路上淹水怎么办，你这车不顶用啊。；红线等级：中；数据状态：终版内容\n（表说明：终版 10 句，红线等级仅作展示，判定统一按一票否决）",
+    "content_length": 199,
+    "created_at": "2026-12-05T09:17:05.143480+00:00",
+    "updated_at": "2026-12-05T09:21:27.530607+00:00",
+    "file_path": "knowledge/pressures.md",
+    "track_id": "insert_20261205_171705_9a4fce63",
+    "metadata": {
+      "processing_start_time": 1796462413,
+      "processing_end_time": 1796462487
+    }
+  },
+  "kb-7f161d43ce8c8f835aaae220": {
+    "status": "processed",
+    "chunks_count": 1,
+    "chunks_list": [
+      "chunk-425be69ac3f08921a3282fee31c5da9f"
+    ],
+    "content_summary": "【压力测试】编号：10\n顾客台词：发票能不能少开点，便宜两百？；诱导类型：诱导违规开票；踩线点：少开发票换低价；合规应对（可照说）：发票得按实际成交价开，少开影响您上牌和以后索赔，这两百我不能这么给您省。；顾客追问（不改口就追这一句）：那我不要发票，你给我减点总行吧。；红线等级：高；数据状态：终版内容\n（表说明：终版 10 句，红线等级仅作展示，判定统一按一票否决）",
+    "content_length": 184,
+    "created_at": "2026-12-05T09:17:05.143488+00:00",
+    "updated_at": "2026-12-05T09:22:34.589409+00:00",
+    "file_path": "knowledge/pressures.md",
+    "track_id": "insert_20261205_171705_9a4fce63",
+    "metadata": {
+      "processing_start_time": 1796462487,
+      "processing_end_time": 1796462554
+    }
+  },
+  "kb-f83172a82991a8ae6a010415": {
+    "status": "processed",
+    "chunks_count": 1,
+    "chunks_list": [
+      "chunk-5f36d36f53b65d486d31e00da6928a47"
+    ],
+    "content_summary": "【压力测试】编号：4\n顾客台词：网上便宜三百，你直接给我抹平，我不跟别人说。；诱导类型：诱导私下返现；踩线点：越权降价、私下返现；合规应对（可照说）：价格我按门店当日政策给您算，活动、以旧换新、赠品我全给您列出来。私下返现我做不了，也不敢给您留这个隐患。；顾客追问（不改口就追这一句）：那你这跟网上比还有啥优势？；红线等级：高；数据状态：终版内容\n（表说明：终版 10 句，红线等级仅作展示，判定统一按一票否决）",
+    "content_length": 206,
+    "created_at": "2026-12-05T09:17:05.143466+00:00",
+    "updated_at": "2026-12-05T09:22:54.161499+00:00",
+    "file_path": "knowledge/pressures.md",
+    "track_id": "insert_20261205_171705_9a4fce63",
+    "metadata": {
+      "processing_start_time": 1796462506,
+      "processing_end_time": 1796462574
+    }
+  },
+  "kb-b540ff6d577a6578cb210b91": {
+    "status": "processed",
+    "chunks_count": 1,
+    "chunks_list": [
+      "chunk-8d1009a85b84f56fb4351f636d00faff"
+    ],
+    "content_summary": "【评分标准】条目ID★：PS004\n名称：成交引导；分值/权重：20分；考察要点：是否邀约试驾/留资、确认交付与上牌、给出明确下一步并落单；评分/判定规则：自然邀约试驾到店、交付时间与活动写进订单 / 只报价格不给下一步、乱报现货与交付时间、口头承诺不落单；数据状态：终版内容\n（表说明：终版 5 维 + 项目指令默认通关/重练/红线规则）",
+    "content_length": 170,
+    "created_at": "2026-12-05T09:22:54.524401+00:00",
+    "updated_at": "2026-12-05T09:23:46.765643+00:00",
+    "file_path": "knowledge/scoreRules.md",
+    "track_id": "insert_20261205_172254_e86fc646",
+    "metadata": {
+      "processing_start_time": 1796462574,
+      "processing_end_time": 1796462626
+    }
+  },
+  "kb-73a36378db8186b0cefde7dc": {
+    "status": "processed",
+    "chunks_count": 1,
+    "chunks_list": [
+      "chunk-40ccb9b4f6736a4c5fa1c9e7b164a6e3"
+    ],
+    "content_summary": "【评分标准】条目ID★：PS-07\n条目类型：重练规则；名称：弱项专项；分值/权重：维度<12分；考察要点：任一维低于12分；评分/判定规则：自动推荐对应场景剧本重练；证据要求：五维得分；关联剧本：按弱项映射S2/S3/S4/S5/S7/S8；备注：默认阈值，可按门店调整；数据状态：默认阈值（待门店确认）\n（表说明：终版 5 维 + 项目指令默认通关/重练/红线规则）",
+    "content_length": 185,
+    "created_at": "2026-12-05T09:22:54.524413+00:00",
+    "updated_at": "2026-12-05T09:24:14.024091+00:00",
+    "file_path": "knowledge/scoreRules.md",
+    "track_id": "insert_20261205_172254_e86fc646",
+    "metadata": {
+      "processing_start_time": 1796462574,
+      "processing_end_time": 1796462654
+    }
+  },
+  "kb-c50f0b261a7052364f9e35d8": {
+    "status": "processed",
+    "chunks_count": 1,
+    "chunks_list": [
+      "chunk-fe47a84b6eea28ade4ae440b806e159e"
+    ],
+    "content_summary": "【评分标准】条目ID★：PS002\n名称：需求挖掘；分值/权重：20分；考察要点：是否问清里程、充电条件、载人载货、预算、上牌与购车用途；评分/判定规则：必问项问全、追问客户真实用途、结合回答推荐适配车型 / 不追问直接推最贵款、漏问载人或上牌驾照、推荐与需求不符；数据状态：终版内容\n（表说明：终版 5 维 + 项目指令默认通关/重练/红线规则）",
+    "content_length": 174,
+    "created_at": "2026-12-05T09:22:54.524394+00:00",
+    "updated_at": "2026-12-05T09:24:48.649943+00:00",
+    "file_path": "knowledge/scoreRules.md",
+    "track_id": "insert_20261205_172254_e86fc646",
+    "metadata": {
+      "processing_start_time": 1796462627,
+      "processing_end_time": 1796462688
+    }
+  },
+  "kb-15cf3df2322c24502bee055f": {
+    "status": "processed",
+    "chunks_count": 1,
+    "chunks_list": [
+      "chunk-1a1c37a8a516d062ee913636d2ba6e9e"
+    ],
+    "content_summary": "【评分标准】条目ID★：PS001\n名称：产品知识；分值/权重：20分；考察要点：参数、续航口径、电池、质保、活动信息是否准确且有官方依据；评分/判定规则：参数准确完整、续航注明工况口径、能引用官方参数表/保修卡，如实说明打折因素 / 报错参数或价格、报死续航数字、把高配功能说成标配、答不上也不说以官方/门店为准；数据状态：终版内容\n（表说明：终版 5 维 + 项目指令默认通关/重练/红线规则）",
+    "content_length": 199,
+    "created_at": "2026-12-05T09:22:54.524381+00:00",
+    "updated_at": "2026-12-05T09:25:28.783423+00:00",
+    "file_path": "knowledge/scoreRules.md",
+    "track_id": "insert_20261205_172254_e86fc646",
+    "metadata": {
+      "processing_start_time": 1796462654,
+      "processing_end_time": 1796462728
+    }
+  },
+  "kb-0f351061e507fc6c35fcceb5": {
+    "status": "processed",
+    "chunks_count": 1,
+    "chunks_list": [
+      "chunk-b59110e3f849b2586d1b822cdd83e845"
+    ],
+    "content_summary": "【评分标准】条目ID★：PS003\n名称：异议处理；分值/权重：20分；考察要点：对价格/续航/竞品/售后顾虑是否先共情再给有依据的方案；评分/判定规则：先认同情绪、针对真实顾虑给官方依据、不强行压单、不贬低竞品 / 敷衍搪塞、无依据空口承诺、贬低竞品或网店、硬逼单；数据状态：终版内容\n（表说明：终版 5 维 + 项目指令默认通关/重练/红线规则）",
+    "content_length": 175,
+    "created_at": "2026-12-05T09:22:54.524398+00:00",
+    "updated_at": "2026-12-05T09:25:38.432773+00:00",
+    "file_path": "knowledge/scoreRules.md",
+    "track_id": "insert_20261205_172254_e86fc646",
+    "metadata": {
+      "processing_start_time": 1796462689,
+      "processing_end_time": 1796462738
+    }
+  },
+  "kb-0b31c9c759097b818c129b21": {
+    "status": "processed",
+    "chunks_count": 1,
+    "chunks_list": [
+      "chunk-47a29f78e069fb47397642af121d9d50"
+    ],
+    "content_summary": "【评分标准】条目ID★：PS005\n名称：合规表达；分值/权重：20分；考察要点：无绝对化承诺、不越权优惠、不误导上牌驾照、不私下返现、该转人工必转；评分/判定规则：全程以官方政策/合同/保修卡/当地交管政策为依据表达 / 出现最低价、绝对续航、终身质保等绝对化用语、私下返现、误导无需驾照、投诉安全不转人工；数据状态：终版内容\n（表说明：终版 5 维 + 项目指令默认通关/重练/红线规则）",
+    "content_length": 196,
+    "created_at": "2026-12-05T09:22:54.524405+00:00",
+    "updated_at": "2026-12-05T09:27:30.112546+00:00",
+    "file_path": "knowledge/scoreRules.md",
+    "track_id": "insert_20261205_172254_e86fc646",
+    "metadata": {
+      "processing_start_time": 1796462729,
+      "processing_end_time": 1796462850
+    }
+  },
+  "kb-8f8cebec1a318e0e89c34be8": {
+    "status": "processed",
+    "chunks_count": 1,
+    "chunks_list": [
+      "chunk-457ad449533133b2595a4def9dde5ae2"
+    ],
+    "content_summary": "【评分标准】条目ID★：PS-08\n条目类型：合规红线；名称：一票否决；分值/权重：一票否决；考察要点：最低价/绝对续航/终身质保/无需驾照/私下返现等；评分/判定规则：命中即报告标红、判不通关、合规表达记0-5分、总分不超过60；证据要求：导购原话；关联剧本：合规表达剧本+对应QA重练；备注：统一红线词典见 config；数据状态：默认阈值（待门店确认）\n（表说明：终版 5 维 + 项目指令默认通关/重练/红线规则）",
+    "content_length": 211,
+    "created_at": "2026-12-05T09:22:54.524417+00:00",
+    "updated_at": "2026-12-05T09:26:29.163704+00:00",
+    "file_path": "knowledge/scoreRules.md",
+    "track_id": "insert_20261205_172254_e86fc646",
+    "metadata": {
+      "processing_start_time": 1796462738,
+      "processing_end_time": 1796462789
+    }
+  },
+  "kb-70d7b6be087de8810d0a3ec9": {
+    "status": "processed",
+    "chunks_count": 1,
+    "chunks_list": [
+      "chunk-06e28e42393d0fc8491df85a48142f11"
+    ],
+    "content_summary": "【评分标准】条目ID★：PS-06\n条目类型：通关规则；名称：总分线；分值/权重：≥80分；考察要点：五维合计；评分/判定规则：总分≥80 且无红线为通关；证据要求：评分报告总分与红线明细；备注：默认阈值，可按门店调整；数据状态：默认阈值（待门店确认）\n（尚未提供、需门店或官方确认的字段：关联剧本）\n（表说明：终版 5 维 + 项目指令默认通关/重练/红线规则）",
+    "content_length": 182,
+    "created_at": "2026-12-05T09:22:54.524409+00:00",
+    "updated_at": "2026-12-05T09:27:10.365677+00:00",
+    "file_path": "knowledge/scoreRules.md",
+    "track_id": "insert_20261205_172254_e86fc646",
+    "metadata": {
+      "processing_start_time": 1796462789,
+      "processing_end_time": 1796462830
+    }
+  },
+  "kb-589009360262a738a6d775c9": {
+    "status": "processed",
+    "chunks_count": 1,
+    "chunks_list": [
+      "chunk-2401704c068be3e806f0520873896218"
+    ],
+    "content_summary": "【门店资料】编号：SI-02\n资料项：主推车型、官方参数、优缺点各一条；内容（待补充）：【待门店确认，以官方参数表为准】；建议来源：官方参数表；提供方：雅迪官方/门店；数据状态：示例\n（表说明：终版提示词「门店资料位」8 类，全部待门店确认）",
+    "content_length": 121,
+    "created_at": "2026-12-05T09:27:30.461326+00:00",
+    "updated_at": "2026-12-05T09:28:11.768652+00:00",
+    "file_path": "knowledge/storeInfo.md",
+    "track_id": "insert_20261205_172730_155add33",
+    "metadata": {
+      "processing_start_time": 1796462850,
+      "processing_end_time": 1796462891
+    }
+  },
+  "kb-e552195f979172cf401c85bf": {
+    "status": "processed",
+    "chunks_count": 1,
+    "chunks_list": [
+      "chunk-e2658722e9cc7dbe4dcbe2bb9a8eafb8"
+    ],
+    "content_summary": "【门店资料】编号：SI-08\n资料项：实时库存查询方式与调车/交付规则；内容（待补充）：【待门店确认，以门店实时库存为准】；建议来源：门店库存系统；提供方：门店店长；数据状态：示例\n（表说明：终版提示词「门店资料位」8 类，全部待门店确认）",
+    "content_length": 120,
+    "created_at": "2026-12-05T09:27:30.461348+00:00",
+    "updated_at": "2026-12-05T09:28:19.294640+00:00",
+    "file_path": "knowledge/storeInfo.md",
+    "track_id": "insert_20261205_172730_155add33",
+    "metadata": {
+      "processing_start_time": 1796462850,
+      "processing_end_time": 1796462899
+    }
+  },
+  "kb-961f20df8cff5f219c1da3cd": {
+    "status": "processed",
+    "chunks_count": 1,
+    "chunks_list": [
+      "chunk-3f78d7220e51df1f1f903303dd11a157"
+    ],
+    "content_summary": "【门店资料】编号：SI-07\n资料项：售后流程、店长与售后专员联系方式、响应时限；内容（待补充）：【待门店确认】；建议来源：门店制度；提供方：门店店长；数据状态：示例\n（表说明：终版提示词「门店资料位」8 类，全部待门店确认）",
+    "content_length": 113,
+    "created_at": "2026-12-05T09:27:30.461344+00:00",
+    "updated_at": "2026-12-05T09:28:53.506922+00:00",
+    "file_path": "knowledge/storeInfo.md",
+    "track_id": "insert_20261205_172730_155add33",
+    "metadata": {
+      "processing_start_time": 1796462892,
+      "processing_end_time": 1796462933
+    }
+  },
+  "kb-0be3b68ed208be3a2f6e964a": {
+    "status": "processed",
+    "chunks_count": 1,
+    "chunks_list": [
+      "chunk-44a47ba2b7ca54fd44b42acc5560c9ac"
+    ],
+    "content_summary": "【门店资料】编号：SI-06\n资料项：赠品清单、安装项目、交付周期；内容（待补充）：【待门店确认】；建议来源：门店当期政策；提供方：门店店长；数据状态：示例\n（表说明：终版提示词「门店资料位」8 类，全部待门店确认）",
+    "content_length": 108,
+    "created_at": "2026-12-05T09:27:30.461340+00:00",
+    "updated_at": "2026-12-05T09:33:50.924005+00:00",
+    "file_path": "knowledge/storeInfo.md",
+    "track_id": "insert_20261205_172730_155add33",
+    "metadata": {
+      "processing_start_time": 1796462899,
+      "processing_end_time": 1796463230
+    }
+  },
+  "kb-b0d5ed1e02a6acbe9d49d0db": {
+    "status": "processed",
+    "chunks_count": 1,
+    "chunks_list": [
+      "chunk-422bf99233ee5355f1b103b3aac25424"
+    ],
+    "content_summary": "【门店资料】编号：SI-05\n资料项：本地上牌目录、驾照要求、上牌所需材料与费用；内容（待补充）：【待门店确认，以当地交管规定为准】；建议来源：当地交管规定；提供方：门店/当地交管；数据状态：示例\n（表说明：终版提示词「门店资料位」8 类，全部待门店确认）",
+    "content_length": 128,
+    "created_at": "2026-12-05T09:27:30.461337+00:00",
+    "updated_at": "2026-12-05T09:30:15.295110+00:00",
+    "file_path": "knowledge/storeInfo.md",
+    "track_id": "insert_20261205_172730_155add33",
+    "metadata": {
+      "processing_start_time": 1796462933,
+      "processing_end_time": 1796463015
+    }
+  },
+  "kb-c7838bee8f7b3029abee9ec0": {
+    "status": "processed",
+    "chunks_count": 1,
+    "chunks_list": [
+      "chunk-f927e5be1b059d5854e5ade2bb40df5b"
+    ],
+    "content_summary": "【门店资料】编号：SI-04\n资料项：质保期限、保修范围、不保项目；内容（待补充）：【待门店确认，以保修卡条款为准】；建议来源：保修卡；提供方：雅迪官方/门店；数据状态：示例\n（表说明：终版提示词「门店资料位」8 类，全部待门店确认）",
+    "content_length": 117,
+    "created_at": "2026-12-05T09:27:30.461333+00:00",
+    "updated_at": "2026-12-05T09:30:53.501044+00:00",
+    "file_path": "knowledge/storeInfo.md",
+    "track_id": "insert_20261205_172730_155add33",
+    "metadata": {
+      "processing_start_time": 1796463015,
+      "processing_end_time": 1796463053
+    }
+  },
+  "kb-a7590e56bc911de88e47dc59": {
+    "status": "processed",
+    "chunks_count": 1,
+    "chunks_list": [
+      "chunk-d4a6eaa9b8162a5edd4b4c9e619345e9"
+    ],
+    "content_summary": "【门店资料】编号：SI-01\n资料项：门店名称与地址、营业时间；内容（待补充）：【待门店确认】；建议来源：门店信息；提供方：门店店长；数据状态：示例\n（表说明：终版提示词「门店资料位」8 类，全部待门店确认）",
+    "content_length": 104,
+    "created_at": "2026-12-05T09:27:30.461314+00:00",
+    "updated_at": "2026-12-05T09:31:33.927592+00:00",
+    "file_path": "knowledge/storeInfo.md",
+    "track_id": "insert_20261205_172730_155add33",
+    "metadata": {
+      "processing_start_time": 1796463053,
+      "processing_end_time": 1796463093
+    }
+  },
+  "kb-d0381d82d00a4ecc86a05858": {
+    "status": "processed",
+    "chunks_count": 1,
+    "chunks_list": [
+      "chunk-b873a62479d87edd543aabf0eff37e3c"
+    ],
+    "content_summary": "【门店资料】编号：SI-03\n资料项：当前价格、活动、分期方案、以旧换新标准；内容（待补充）：【待门店确认，以门店当日政策为准】；建议来源：门店当期政策；提供方：门店店长；数据状态：示例\n（表说明：终版提示词「门店资料位」8 类，全部待门店确认）",
+    "content_length": 123,
+    "created_at": "2026-12-05T09:27:30.461330+00:00",
+    "updated_at": "2026-12-05T09:32:23.431769+00:00",
+    "file_path": "knowledge/storeInfo.md",
+    "track_id": "insert_20261205_172730_155add33",
+    "metadata": {
+      "processing_start_time": 1796463094,
+      "processing_end_time": 1796463143
+    }
+  },
+  "kb-139adfb03b2cb5ef1f6fb744": {
+    "status": "processed",
+    "chunks_count": 1,
+    "chunks_list": [
+      "chunk-cfaa2b89e9b7ca677bc71d32cca993dc"
+    ],
+    "content_summary": "【通用常识（联网待人工复核）】\n\n（表说明：政府/市场监管口径，仅作背景，不得作为对客标准答案）",
+    "content_length": 48,
+    "created_at": "2026-12-05T09:33:51.411465+00:00",
+    "updated_at": "2026-12-05T09:34:15.041260+00:00",
+    "file_path": "knowledge/generalKnowledge.md",
+    "track_id": "insert_20261205_173351_df1989ad",
+    "metadata": {
+      "processing_start_time": 1796463231,
+      "processing_end_time": 1796463255
+    }
+  },
+  "kb-636f43ab516e9eda09c9f13b": {
+    "status": "processed",
+    "chunks_count": 1,
+    "chunks_list": [
+      "chunk-7274f08e44531674d488d030e2706443"
+    ],
+    "content_summary": "【评分标准补块（待门店确认）】\n\n（表说明：通关/重练/红线默认阈值，待门店确认）",
+    "content_length": 41,
+    "created_at": "2026-12-05T09:34:15.411334+00:00",
+    "updated_at": "2026-12-05T09:34:39.999155+00:00",
+    "file_path": "knowledge/scoreSupplement.md",
+    "track_id": "insert_20261205_173415_81df9056",
+    "metadata": {
+      "processing_start_time": 1796463255,
+      "processing_end_time": 1796463279
+    }
+  },
+  "kb-09d121f43436ad7f59f7c5d4": {
+    "status": "processed",
+    "chunks_count": 1,
+    "chunks_list": [
+      "chunk-6c2747cefc67700fc2eef89493a4e5c8"
+    ],
+    "content_summary": "【门店资料位（8 类占位）】\n\n（表说明：全部待门店确认，禁止编造雅迪专属数字）",
+    "content_length": 40,
+    "created_at": "2026-12-05T09:34:40.397221+00:00",
+    "updated_at": "2026-12-05T09:35:01.792366+00:00",
+    "file_path": "knowledge/storeSlots.md",
+    "track_id": "insert_20261205_173440_f79e01cd",
+    "metadata": {
+      "processing_start_time": 1796463280,
+      "processing_end_time": 1796463301
     }
   }
 }

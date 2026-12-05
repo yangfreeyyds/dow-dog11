@@ -76,7 +76,7 @@ export default function ReportPage() {
                 while (cells.length < 4) cells.push('—');
                 return (
                   <tr key={i} className={cells[0] === '违规' ? 'row-red' : ''}>
-                    <td><Tag tone={cells[0] === '违规' ? 'red' : cells[0] === '漏问' ? 'amber' : 'gray'}>{cells[0]}</Tag></td>
+                    <td><Tag tone={cells[0] === '违规' ? 'red' : cells[0] === '漏问' || cells[0] === '答漏' ? 'amber' : 'gray'}>{cells[0]}</Tag></td>
                     <td>{cells[1]}</td><td>{cells[2]}</td><td>{cells[3]}</td>
                   </tr>
                 );
@@ -85,6 +85,28 @@ export default function ReportPage() {
           </table>
         </div>
       </Card>
+
+      {(report.qaChecks?.length || 0) > 0 && (
+        <Card title="知识问答核对（来自知识库问答对）" extra={<span className="muted">顾客问过的每一条，对照标准答案要点</span>}>
+          <div className="dt-scroll">
+            <table className="simple-table">
+              <thead><tr><th>顾客问题</th><th>覆盖度</th><th>答到的要点</th><th>漏掉的要点</th><th>标准答案</th></tr></thead>
+              <tbody>
+                {(report.qaChecks || []).map((c) => (
+                  <tr key={c.id} className={c.coverage < 0.5 ? 'row-red' : ''}>
+                    <td><b>{c.question}</b>{c.category && <div className="muted">{c.category}</div>}</td>
+                    <td><Tag tone={c.coverage >= 0.6 ? 'green' : c.coverage >= 0.5 ? 'amber' : 'red'}>{Math.round(c.coverage * 100)}%</Tag></td>
+                    <td>{c.hit.join('、') || '—'}</td>
+                    <td>{c.miss.join('、') || '—'}</td>
+                    <td>{c.standard}{c.ref && <div className="muted">出处：{c.ref}</div>}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="hint">覆盖度按问答对的「匹配关键词」是否出现在你随后的回答里计算；低于 50% 会在问题清单里列一条「答漏」。</p>
+        </Card>
+      )}
 
       <div className="two-col">
         <Card title="四、三句改进话术（可照说）">

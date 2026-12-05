@@ -7,6 +7,8 @@
 const env: Record<string, string | undefined> = {
   VITE_API_BASE: process.env.NEXT_PUBLIC_API_BASE,
 };
+import type { GlobalRules, SceneConfig } from '../types/config';
+import type { Course, Question, ExamPaper, ExamAttempt } from '../types/learn';
 export const API_BASE = (env.VITE_API_BASE || '/api').replace(/\/+$/, '');
 export const APP_ID = 'wbapp_waJR5D091g1xJ5SpGVI46X';
 
@@ -113,6 +115,46 @@ export interface RagSearchData {
   };
 }
 
+/* ---------------- 知识文档 → 问答对类型 ---------------- */
+
+export interface RagDoc {
+  id: string;
+  name: string;
+  ext: string;
+  chars: number;
+  chunks: number;
+  parsedAt: number;
+  pairs: number;
+}
+
+export interface RagTask {
+  parsing: boolean;
+  generating: boolean;
+  startedAt: number;
+  finishedAt: number;
+  log: string[];
+  error: string | null;
+  stats?: Record<string, number> | null;
+}
+
+export interface QaPair {
+  id: string;
+  category: string;
+  question: string;
+  similar: string;
+  keywords: string;
+  answer: string;
+  action: string;
+  redline: string;
+  handoff: string;
+  ref: string;
+  docId: string;
+  docName: string;
+  source: string;
+  updated: string;
+  status: string;
+}
+
 async function request<T>(path: string, init?: RequestInit, timeoutMs = 10000): Promise<T> {
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), timeoutMs);
@@ -180,6 +222,59 @@ export const api = {
     request<{ ok: boolean; tables: number; source: string }>('/knowledge/bulk', {
       method: 'POST', body: JSON.stringify({ tables }),
     }),
+
+  /* ---------------- 陪练配置（场景 / 全局规则） ---------------- */
+
+  /** 全局规则：红线词典、否定豁免词、需求五问、通关线、难度档台词、压力追问 */
+  getConfig: () =>
+    request<{ ok: boolean; rules: GlobalRules; source: string }>('/config', undefined, 20000),
+
+  putConfig: (rules: GlobalRules) =>
+    request<{ ok: boolean; rules: GlobalRules; source: string }>('/config', {
+      method: 'PUT', body: JSON.stringify({ rules }),
+    }, 20000),
+
+  /** 场景配置列表：开场白分档、必经环节、异议池、绑定、评分口径 */
+  getScenes: () =>
+    request<{ ok: boolean; scenes: SceneConfig[]; source: string }>('/config/scenes', undefined, 20000),
+
+  putScenes: (scenes: SceneConfig[]) =>
+    request<{ ok: boolean; scenes: SceneConfig[]; source: string }>('/config/scenes', {
+      method: 'PUT', body: JSON.stringify({ scenes }),
+    }, 20000),
+
+  /* ---------------- 教学 · 考试 ---------------- */
+
+  /** 课程与章节 */
+  getCourses: () =>
+    request<{ ok: boolean; courses: Course[]; source: string }>('/learn/courses', undefined, 20000),
+
+  putCourses: (courses: Course[]) =>
+    request<{ ok: boolean; courses: Course[]; source: string }>('/learn/courses', {
+      method: 'PUT', body: JSON.stringify({ courses }),
+    }, 20000),
+
+  /** 题库 */
+  getQuestions: () =>
+    request<{ ok: boolean; questions: Question[]; source: string }>('/learn/questions', undefined, 20000),
+
+  putQuestions: (questions: Question[]) =>
+    request<{ ok: boolean; questions: Question[]; source: string }>('/learn/questions', {
+      method: 'PUT', body: JSON.stringify({ questions }),
+    }, 20000),
+
+  /** 试卷：抽题策略 / 权重 / 时长 / 及格线 */
+  getPapers: () =>
+    request<{ ok: boolean; papers: ExamPaper[]; source: string }>('/learn/papers', undefined, 20000),
+
+  putPapers: (papers: ExamPaper[]) =>
+    request<{ ok: boolean; papers: ExamPaper[]; source: string }>('/learn/papers', {
+      method: 'PUT', body: JSON.stringify({ papers }),
+    }, 20000),
+
+  /** 考试记录（后台看全店） */
+  listExamAttempts: () =>
+    request<{ ok: boolean; rows: ExamAttempt[]; total: number }>('/exam/attempts', undefined, 20000),
 
   /* ---------------- 语音：ASR / TTS / 实时对话 ---------------- */
 
@@ -255,4 +350,54 @@ export const api = {
       { method: 'POST', body: JSON.stringify(opts) },
       20000,
     ),
+
+  /* ---------------- 知识文档 → 问答对 ---------------- */
+
+  /** 已解析文档列表与任务状态 */
+  ragDocs: () =>
+    request<{ ok: boolean; docs: RagDoc[]; docsDir: string; task: RagTask }>('/rag/docs', undefined, 20000),
+
+  /** 上传知识文档（multipart，不走统一 JSON 请求器） */
+  async ragUploadDocs(files: File[]): Promise<{ ok: boolean; saved: string[] }> {
+    const form = new FormData();
+    files.forEach((f) => form.append('files', f));
+    const res = await fetch(`${API_BASE}/rag/docs/upload`, { method: 'POST', body: form });
+    const json = await res.json() as Record<string, unknown>;
+    if (!res.ok || json.ok === false) throw new Error(String(json.message || `上传失败（HTTP ${res.status}）`));
+    return json as unknown as { ok: boolean; saved: string[] };
+  },
+
+  /** 触发解析 rag/docs 下的全部文档 */
+  ragParseDocs: () =>
+    request<{ ok: boolean; message: string }>('/rag/docs', { method: 'POST', body: '{}' }, 20000),
+
+  /** 问答对列表 + 生成任务状态 */
+  ragQaList: (status = 'all') =>
+    request<{
+      ok: boolean; pairs: QaPair[]; total: number;
+      counts: Record<string, number>; stats?: Record<string, number>; task: RagTask;
+    }>(`/rag/qa?status=${encodeURIComponent(status)}`, undefined, 30000),
+
+  /** 触发生成（可指定文档） */
+  ragGenerateQa: (docIds: string[] = [], perChunk = 3) =>
+    request<{ ok: boolean; message: string }>(
+      '/rag/qa',
+      { method: 'POST', body: JSON.stringify({ docIds, perChunk }) },
+      20000,
+    ),
+
+  /** 审核：approve / reject / delete */
+  ragQaReview: (ids: string[], action: 'approve' | 'reject' | 'delete') =>
+    request<{ ok: boolean; changed: number; total: number }>(
+      '/rag/qa/review',
+      { method: 'POST', body: JSON.stringify({ ids, action }) },
+      20000,
+    ),
+
+  /** 把已通过的问答对发布进「导购QA」表，返回合并后的整表行 */
+  ragQaPublish: (ids: string[] = []) =>
+    request<{
+      ok: boolean; added: number; skipped: number; total: number;
+      source: string; message: string; rows: Record<string, string>[];
+    }>('/rag/qa/publish', { method: 'POST', body: JSON.stringify({ ids }) }, 30000),
 };

@@ -11,6 +11,7 @@
   },
   "dependencies": {
     "@tencent-ai/workbuddy-cloud-sdk": "dev",
+    "livekit-server-sdk": "^2.20.1",
     "msedge-tts": "^2.1.1",
     "next": "14.2.35",
     "react": "^18.3.1",

@@ -28,6 +28,12 @@ page {
   min-height: 0;
 }
 
+/* uni-scroll-view 默认 content-box：自身 100% 宽再叠加内边距会溢出视口，必须改 border-box */
+uni-scroll-view,
+.scroll {
+  box-sizing: border-box;
+}
+
 .pad {
   padding: 24rpx 24rpx 40rpx;
 }

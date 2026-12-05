@@ -23,7 +23,11 @@ const db = cloud.database as any;
 const DATA_DIR = path.join(process.cwd(), '.data');
 const DB_FILE = path.join(DATA_DIR, 'db.json');
 
-interface FileDb { records: Record<string, unknown>[]; knowledge: Record<string, unknown[]> }
+interface FileDb {
+  records: Record<string, unknown>[];
+  knowledge: Record<string, unknown[]>;
+  config: Record<string, unknown>;
+}
 
 function loadFile(): FileDb {
   try {
@@ -31,9 +35,10 @@ function loadFile(): FileDb {
     return {
       records: Array.isArray(parsed.records) ? parsed.records : [],
       knowledge: parsed.knowledge && typeof parsed.knowledge === 'object' ? parsed.knowledge : {},
+      config: parsed.config && typeof parsed.config === 'object' ? parsed.config : {},
     };
   } catch {
-    return { records: [], knowledge: {} };
+    return { records: [], knowledge: {}, config: {} };
   }
 }
 let fileDb: FileDb = loadFile();
@@ -156,6 +161,43 @@ export async function writeKnowledge(tableId: string, rows: unknown[]): Promise<
   const payload = {
     table_id: tableId, rows_json: rows, updated_by: 'admin',
     updated_at: new Date().toISOString(), data_status: '示例',
+  };
+  if (await probeCloud()) {
+    try {
+      const { error } = await db.from('knowledge_rows').upsert([payload], { onConflict: 'table_id' });
+      if (!error) return { ok: true, source: 'cloud' };
+    } catch { /* ignore */ }
+  }
+  return { ok: true, source: 'file' };
+}
+
+/* ------------------------------ 陪练配置 ------------------------------ */
+/**
+ * 配置与知识库共用 knowledge_rows 表（零 DDL，复用云端优先 + 本地兜底 + 回补），
+ * 用 cfg_ 前缀区分：cfg_global 存全局规则对象，cfg_scenes 存场景配置数组。
+ * 导购端直接从 /api/knowledge 的 map 里就能读到，无需额外接口。
+ */
+export const CFG_GLOBAL = 'cfg_global';
+export const CFG_SCENES = 'cfg_scenes';
+
+export async function readConfig<T>(key: string): Promise<{ value: T | null; source: 'cloud' | 'file' }> {
+  if (await probeCloud()) {
+    try {
+      const { data, error } = await db.from('knowledge_rows').select('*').eq('table_id', key).limit(1);
+      const row = !error && Array.isArray(data) && data.length ? (data[0] as Rec) : null;
+      if (row && row.rows_json != null) return { value: row.rows_json as T, source: 'cloud' };
+    } catch { /* 落到本地 */ }
+  }
+  const local = fileDb.config[key];
+  return { value: local === undefined ? null : (local as T), source: 'file' };
+}
+
+export async function writeConfig(key: string, value: unknown): Promise<{ ok: boolean; source: 'cloud' | 'file' }> {
+  fileDb.config[key] = value;
+  saveFile();
+  const payload = {
+    table_id: key, rows_json: value, updated_by: 'admin',
+    updated_at: new Date().toISOString(), data_status: '配置',
   };
   if (await probeCloud()) {
     try {

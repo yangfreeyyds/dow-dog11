@@ -22,6 +22,21 @@ build/
 # 本地探测脚本 / 浏览器配置 / 截图
 .probe/
 .smoke/
+.verify-admin/
+
+# voice：本地运行环境与第三方源码（体积大、可再生，不入库）
+voice/.venv/
+voice/models/
+voice/bin/
+voice/agents-upstream/
+voice/livekit.yaml
+
+# upstream：第三方参考工程与压缩包
+upstream/
+
+# rag 运行时向量库（可由 ingest.py 重新生成）
+rag/storage/
+rag/.smoke/
 
 # WorkBuddy 运行时文件
 .workbuddy/
